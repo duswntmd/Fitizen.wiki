@@ -1,4 +1,4 @@
-```
+```sql
 INSERT INTO category (category_name) VALUES ('COFFEE');
 INSERT INTO category (category_name) VALUES ('LATTE');
 INSERT INTO category (category_name) VALUES ('TEA');
