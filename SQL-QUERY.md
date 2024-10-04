@@ -4,6 +4,8 @@ jaeho
 * Challenge 
 * Users . Trainer 
 * Pay
+#
+담당 테이블 
 juseung
 * Board . Comment
 * Reviews
