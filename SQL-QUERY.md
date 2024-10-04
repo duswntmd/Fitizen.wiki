@@ -1,9 +1,12 @@
 
 담당 테이블 
 jaeho 
-* challenge 
-* Users . trainer 
+* Challenge 
+* Users . Trainer 
 * Pay
+juseung
+* Board . Comment
+* Reviews
 
 
 
@@ -246,6 +249,110 @@ create table SPENDINGPOINT
     SPENTAT      DATE          not null
 )
 ```
+# Board
+### Board 테이블 
+```sql
+create table BOARD
+(
+    BNO      NUMBER                 not null
+        constraint PK_BOARD
+            primary key,
+    TITLE    VARCHAR2(255)          not null,
+    CONTENT  VARCHAR2(4000)         not null,
+    REG_DATE DATE   default SYSDATE not null,
+    HITS     NUMBER default 0       not null,
+    UP_DATE  DATE,
+    AUTHOR   VARCHAR2(255)          not null
+        constraint FK_BOARD_AUTHOR
+            references USERS
+)
+```
+
+# Files
+### FILES테이블 
+```sql
+create table FILES
+(
+    FNUM        NUMBER not null
+        primary key,
+    BNO         NUMBER not null
+        constraint FK_FILES_BOARD
+            references BOARD,
+    REALNAME    VARCHAR2(255),
+    UUIDNAME    VARCHAR2(255),
+    FSIZE       NUMBER,
+    FTYPE       VARCHAR2(50),
+    YOUTUBE_URL VARCHAR2(255)
+)
+```
+
+# Board_Likes
+### BOARD_LIKES테이블 
+```sql
+create table BOARD_LIKES
+(
+    ID      NUMBER not null
+        primary key,
+    BNO     NUMBER
+        references BOARD,
+    USER_ID VARCHAR2(255)
+        references USERS,
+    unique (BNO, USER_ID)
+)
+```
+
+# Board_Comment
+### BOARD_COMMENT테이블 
+```sql
+create table BOARD_COMMENT
+(
+    BNO        NUMBER         not null
+        references BOARD,
+    CNO        NUMBER         not null
+        primary key,
+    PCNO       NUMBER,
+    COMMENTS   VARCHAR2(1000) not null,
+    COMMENTER  VARCHAR2(255)  not null
+        references USERS,
+    REG_DATE   DATE      default SYSDATE,
+    UP_DATE    DATE      default SYSDATE,
+    IS_DELETED NUMBER(1) default 0
+)
+```
+
+# Reviews
+### REVIEWS테이블 
+```sql
+create table REVIEWS
+(
+    ID           NUMBER        not null
+        primary key,
+    CONTENT      VARCHAR2(500) not null,
+    RATING       NUMBER(1)
+        check (RATING BETWEEN 1 AND 5),
+    USER_ID      VARCHAR2(50)
+        references USERS,
+    PLACE_ID     NUMBER
+        references PLACES,
+    CREATED_DATE DATE default SYSDATE
+)
+```
+
+# Places
+### PLACES테이블 
+```sql
+create table PLACES
+(
+    ID          NUMBER        not null
+        primary key,
+    NAME        VARCHAR2(100) not null,
+    ADDRESS     VARCHAR2(200),
+    PHONE       VARCHAR2(20),
+    ROADADDRESS VARCHAR2(200),
+    IMAGEURL    VARCHAR2(500)
+)
+```
+
 # SEQ 
 
 #
