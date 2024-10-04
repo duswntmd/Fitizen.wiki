@@ -1,4 +1,11 @@
 SQL QUERY
+담당 테이블 
+
+jaeho - challenge 
+      - Users . trainer 
+      - Pay
+
+
 
 # CHALLENG
 ### CHALLENGE 테이블 
