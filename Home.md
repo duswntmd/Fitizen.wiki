@@ -140,6 +140,41 @@ create table PHOTOVERIFICATION
         foreign key (VERIFIERID, CHALLENGEID) references PARTICIPATION
 )
 ```
+### TRAINER CONSULTATION 테이블 
+```sql 
+create table TRAINERCONSULTATION
+(
+    USERID    VARCHAR2(255)                     not null
+        references USERS,
+    TRAINERNO NUMBER                            not null
+        references TRAINERS,
+    STATUS    VARCHAR2(100) default 'REQUESTED' not null
+        check (status IN ('REQUESTED', 'APPROVED', 'REJECTED', 'EXPIRED')),
+    ISPAID    CHAR          default 'N'         not null
+        check (isPaid IN ('Y', 'N')),
+    CONSULTID NUMBER                            not null
+        constraint TRAINERCONSULTATION_PK
+            primary key,
+    constraint TRAINERCONSULTATION_UK1
+        unique (USERID, TRAINERNO)
+)
+```
+### CONSULT MESSAGE 테이블 
+```sql
+create table CONSULTMESSAGE
+(
+    MESSAGEID NUMBER        not null
+        primary key,
+    SENDERID  VARCHAR2(300) not null
+        references USERS,
+    MESSAGE   VARCHAR2(300),
+    SENTAT    TIMESTAMP(6) default CURRENT_TIMESTAMP,
+    CONSULTID NUMBER        not null
+        references TRAINERCONSULTATION,
+    IMG       VARCHAR2(255),
+    UIMG      VARCHAR2(255)
+)
+```
 # USER
 ### USERS 테이블
 ```sql 
@@ -175,6 +210,33 @@ create table TRAINERS
     APPROVED       CHAR default 'N' not null,
     ZIPCODE        NUMBER           not null,
     LOCATIONDETAIL VARCHAR2(200)    not null
+)
+```
+# Pay
+### PAYMENT 테이블 
+```sql
+create table PAYMENT
+(
+    PAYMENTID   NUMBER        not null
+        primary key,
+    USERID      VARCHAR2(255) not null
+        references USERS,
+    IMPUID      VARCHAR2(255) not null,
+    MERCHANTUID VARCHAR2(255) not null,
+    AMOUNT      NUMBER        not null,
+    PAIDAT      DATE          not null
+)
+```
+### SPENDINGPOINT 테이블 
+```sql
+create table SPENDINGPOINT
+(
+    SPENDINGID   NUMBER        not null
+        primary key,
+    USERID       VARCHAR2(255) not null
+        references USERS,
+    SPENT_AMOUNT NUMBER        not null,
+    SPENTAT      DATE          not null
 )
 ```
 # SEQ 
