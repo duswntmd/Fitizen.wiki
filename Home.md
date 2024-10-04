@@ -17,9 +17,9 @@ Welcome to the Fitizen wiki!
 
 * 지도 리뷰  
 
-챌린지 
+* 챌린지 
 
-채팅
+* 채팅
 
-트레이너 상담 
+* 트레이너 상담 
 
