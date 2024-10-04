@@ -1,3 +1,4 @@
+# Backend 
 ```java
 📦java
  ┗ 📂com
@@ -113,4 +114,63 @@
  ┃ ┃ ┃ ┃ ┗ 📜UserServiceImpl.java
  ┃ ┃ ┃ ┣ 📜FitizenApplication.java
  ┃ ┃ ┃ ┗ 📜Test.java
+```
+# front end
+```java
+📦templates
+ ┗ 📂th
+ ┃ ┣ 📂board
+ ┃ ┃ ┣ 📜edit.html
+ ┃ ┃ ┣ 📜list.html
+ ┃ ┃ ┣ 📜view.html
+ ┃ ┃ ┗ 📜write.html
+ ┃ ┣ 📂boardcomments
+ ┃ ┃ ┗ 📜boardcomments.html
+ ┃ ┣ 📂chall
+ ┃ ┃ ┣ 📜.DS_Store
+ ┃ ┃ ┣ 📜addProofShotForm.html
+ ┃ ┃ ┣ 📜categoryByChallList.html
+ ┃ ┃ ┣ 📜challCarousel.html
+ ┃ ┃ ┣ 📜challengeAddForm.html
+ ┃ ┃ ┣ 📜challengeDetail.html
+ ┃ ┃ ┣ 📜challengePage.html
+ ┃ ┃ ┣ 📜chat.html
+ ┃ ┃ ┣ 📜myChallengePage.html
+ ┃ ┃ ┣ 📜proofShotMain.html
+ ┃ ┃ ┗ 📜trainerChat.html
+ ┃ ┣ 📂placereview
+ ┃ ┃ ┣ 📜editReview.html
+ ┃ ┃ ┗ 📜reviewDetail.html
+ ┃ ┣ 📂qna
+ ┃ ┃ ┣ 📜qnaAdd.html
+ ┃ ┃ ┣ 📜qnaDetail.html
+ ┃ ┃ ┗ 📜qnalist.html
+ ┃ ┣ 📂trainer
+ ┃ ┃ ┣ 📜myConsultation.html
+ ┃ ┃ ┣ 📜trainerDetail.html
+ ┃ ┃ ┗ 📜trainerList.html
+ ┃ ┣ 📂user
+ ┃ ┃ ┣ 📜myPage.html
+ ┃ ┃ ┣ 📜myPayments.html
+ ┃ ┃ ┗ 📜pay.html
+ ┃ ┣ 📜footer.html
+ ┃ ┗ 📜header.html
+```
+```java
+📦views
+ ┣ 📂placereview
+ ┃ ┗ 📜map.jsp
+ ┣ 📜carousel.jsp
+ ┣ 📜deleteUser.jsp
+ ┣ 📜exerciseDetail.jsp
+ ┣ 📜findId.jsp
+ ┣ 📜findMyExercise.jsp
+ ┣ 📜findPwd.jsp
+ ┣ 📜findResult.jsp
+ ┣ 📜footer.jsp
+ ┣ 📜header.jsp
+ ┣ 📜index.jsp
+ ┣ 📜loginForm.jsp
+ ┣ 📜registerForm.jsp
+ ┗ 📜updateUser.jsp
 ```
