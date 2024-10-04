@@ -10,5 +10,6 @@
 
 # DB 
 * Erd 
-* sql 쿼리 
+* sql DDL
+* sql DML 
 
