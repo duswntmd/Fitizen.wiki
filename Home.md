@@ -2,7 +2,7 @@ SQL QUERY
 담당 테이블 
 
 jaeho 
-*challenge 
+* challenge 
 * Users . trainer 
 * Pay
 
