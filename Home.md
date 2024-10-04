@@ -37,8 +37,8 @@ create table CHALLCATEGORY
     CATEGORYNAME VARCHAR2(100) not null
 )
 ```
-# USER
-## USERS 테이블
+## USER
+### USERS 테이블
 ```sql 
 create table USERS
 (
@@ -55,5 +55,23 @@ create table USERS
             check (IS_TRAINER IN ('Y', 'N'))
 )
 ```
-
-## DML 
+### TRAINER 테이블
+```sql 
+create table TRAINERS
+(
+    TRAINERNO      NUMBER           not null
+        primary key,
+    USERID         VARCHAR2(100)    not null
+        unique
+        constraint FK_USERTRAIN
+            references USERS,
+    WORKPLACENAME  VARCHAR2(100)    not null,
+    LOCATION       VARCHAR2(200)    not null,
+    WORKYEARS      NUMBER           not null,
+    AWARDS         VARCHAR2(500),
+    APPROVED       CHAR default 'N' not null,
+    ZIPCODE        NUMBER           not null,
+    LOCATIONDETAIL VARCHAR2(200)    not null
+)
+```
+# DML 
