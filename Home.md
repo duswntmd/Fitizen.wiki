@@ -1,9 +1,10 @@
 SQL QUERY
 담당 테이블 
 
-jaeho - challenge 
-      - Users . trainer 
-      - Pay
+jaeho 
+*challenge 
+* Users . trainer 
+* Pay
 
 
 
