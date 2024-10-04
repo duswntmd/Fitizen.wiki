@@ -1,3 +1,4 @@
+```
 INSERT INTO category (category_name) VALUES ('COFFEE');
 INSERT INTO category (category_name) VALUES ('LATTE');
 INSERT INTO category (category_name) VALUES ('TEA');
@@ -83,3 +84,4 @@ VALUES (5, '피치 스파클링', 3900, 'https://codesquad-project.s3.ap-northea
 INSERT INTO product (category_id, product_name, product_price, product_img_url, product_is_best, product_has_hot,
                      product_has_ice, product_has_large, product_has_small)
 VALUES (5, '레몬 스파클링', 3900, 'https://codesquad-project.s3.ap-northeast-2.amazonaws.com/public/img/SPARKLING/LemonSparkling.jpg', 0, 0, 1, 1, 1);
+```
