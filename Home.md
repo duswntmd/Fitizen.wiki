@@ -1,6 +1,6 @@
+SQL QUERY
 
-# DDL
-## CHALLENG
+# CHALLENG
 ### CHALLENGE 테이블 
 ```sql
 create table CHALLENGE
@@ -27,6 +27,28 @@ create table CHALLENGE
             references CHALLCATEGORY
 )
 ```
+
+
+### CHALLENGE COMMENT 테이블 
+```sql 
+create table CHALLCOMMENT
+(
+    COMMENTID       NUMBER not null
+        primary key,
+    CHALLENGEID     NUMBER
+        constraint FK_CHALLENGEID
+            references CHALLENGE,
+    USERID          VARCHAR2(100)
+        constraint FK_USERSID
+            references USERS,
+    CHALLCOMMENT    CLOB,
+    COMMENTDATE     DATE default SYSDATE,
+    PARENTCOMMENTID NUMBER
+        constraint FK_PARENT_COMMENT
+            references CHALLCOMMENT
+                on delete cascade
+)
+```
 ### CHALLENGE CATEGORY 테이블 
 ```sql 
 create table CHALLCATEGORY
@@ -37,7 +59,88 @@ create table CHALLCATEGORY
     CATEGORYNAME VARCHAR2(100) not null
 )
 ```
-## USER
+### PARTICIPATION 테이블 
+```sql
+create table PARTICIPATION
+(
+    USERID      VARCHAR2(255) not null
+        constraint FK_USER
+            references USERS,
+    CHALLENGEID NUMBER        not null
+        constraint FK_CHALLENGE
+            references CHALLENGE,
+    constraint PARTICIPATION_PK
+        primary key (USERID, CHALLENGEID)
+)
+```
+### MESSAGE 테이블 
+```sql
+create table MESSAGE
+(
+    MESSAGEID NUMBER        not null
+        primary key,
+    SENDERID  VARCHAR2(100) not null
+        references USERS,
+    MESSAGE   VARCHAR2(300),
+    SENTAT    TIMESTAMP(6) default CURRENT_TIMESTAMP,
+    ROOMID    NUMBER        not null,
+    IMG       VARCHAR2(255),
+    UIMG      VARCHAR2(255),
+    constraint ROOMID
+        foreign key (SENDERID, ROOMID) references PARTICIPATION
+)
+```
+### PROOFSHOT BOARD 테이블 
+```sql 
+create table PROOFSHOTBOARD
+(
+    PROOFNUM    NUMBER        not null
+        constraint SYS_C008469
+            primary key,
+    CHALLENGEID NUMBER        not null
+        constraint FK_CHALLENGEIDD
+            references CHALLENGE,
+    USERID      VARCHAR2(255) not null
+        constraint FK_USERSIDD
+            references USERS,
+    PHOTO       VARCHAR2(255) not null,
+    TITLE       VARCHAR2(255) not null,
+    UPHOTO      VARCHAR2(255) not null
+)
+```
+### PROOF COMMENT 테이블 
+```sql 
+create table PROOFCOMMENT
+(
+    PROOFCOMMENTID NUMBER not null
+        primary key,
+    PROOFNO        NUMBER
+        constraint FK_PROOFNO
+            references PROOFSHOTBOARD,
+    PROOFCOMMENT   VARCHAR2(1000),
+    COMMENTDATE    DATE default SYSDATE,
+    AUTHOR         VARCHAR2(255),
+    CHALLID        NUMBER,
+    constraint USERID
+        foreign key (AUTHOR, CHALLID) references PARTICIPATION
+)
+```
+### PHOTO VERIFICATION 테이블 
+```sql
+create table PHOTOVERIFICATION
+(
+    PROOFNUM    NUMBER        not null
+        constraint FK_PROOF_NUM
+            references PROOFSHOTBOARD,
+    VERIFIERID  VARCHAR2(255) not null,
+    CHALLENGEID NUMBER,
+    constraint UNIQUE_PROOF_VERIFIER
+        unique (PROOFNUM, VERIFIERID),
+    constraint VERIFIERID
+        foreign key (VERIFIERID, CHALLENGEID) references PARTICIPATION
+)
+```
+# USER
 ### USERS 테이블
 ```sql 
 create table USERS
@@ -74,4 +177,6 @@ create table TRAINERS
     LOCATIONDETAIL VARCHAR2(200)    not null
 )
 ```
-# DML 
+# SEQ 
+
+#
