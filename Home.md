@@ -201,7 +201,7 @@ create table USERS
             check (IS_TRAINER IN ('Y', 'N'))
 )
 ```
-### TRAINER 테이블
+### TRAINERS 테이블
 ```sql 
 create table TRAINERS
 (
