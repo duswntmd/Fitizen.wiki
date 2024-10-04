@@ -115,7 +115,7 @@
  ┃ ┃ ┃ ┣ 📜FitizenApplication.java
  ┃ ┃ ┃ ┗ 📜Test.java
 ```
-# front end
+# frontend
 ```java
 📦templates
  ┗ 📂th
