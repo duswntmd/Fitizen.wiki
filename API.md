@@ -1,10 +1,10 @@
 # API 명세서
 
+## BOARD 
+
+
 ## CHALLENG
-
-### RequestMapping
 `/challenge`
-
 ### Challenge Table
 
 | 기능               | Http Method | 요청 URL | 추가 설명                                |
