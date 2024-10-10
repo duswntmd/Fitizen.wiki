@@ -357,4 +357,100 @@ create table PLACES
 
 # SEQ 
 
+# Chall
+### CHALL시퀀스
+```sql
+(
+    create sequence CHALL_SEQ
+    nocache
+)
+```
+
+# ChallComment
+### CHALLCOMMENT시퀀스
+```sql
+(
+    create sequence CHALLCOMMENT_SEQ
+    nocache
+)
+```
+
+# Trainer
+### TRAINER시퀀스
+```sql
+(
+    create sequence TRAINER_SEQ
+    nocache
+)
+```
+
+# Payment
+### PAYMENT시퀀스
+```sql
+(
+    create sequence PAYMENT_SEQ
+)
+```
+
+# Proof
+### PROOF시퀀스
+```sql
+(
+    create sequence PROOF_SEQ
+    nocache
+)
+```
+
+# ProofComment
+### PROOFCOMMENT시퀀스
+```sql
+(
+    create sequence PROOFCOMMENT_SEQ
+    nocache
+)
+```
+
+# Board
+### BOARD시퀀스
+```sql
+(
+    create sequence BOARD_SEQ
+    nocache
+)
+```
+
+# Board_Likes
+### BOARD_LIKES시퀀스
+```sql
+(
+    create sequence BOARD_LIKES_SEQ
+    nocache
+)
+```
+
+# Board_Comment
+### BOARD_COMMENT시퀀스
+```sql
+(
+    create sequence BOARD_COMMENT_SEQ
+)
+```
+
+# Files
+### FILES시퀀스
+```sql
+(
+    create sequence FILES_SEQ
+    nocache
+)
+```
+
+# Reviews
+### REVIEWS시퀀스
+```sql
+(
+    create sequence REVIEWS_SEQ
+)
+```
+
 #
