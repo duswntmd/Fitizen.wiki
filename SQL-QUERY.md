@@ -224,7 +224,7 @@ create table TRAINERS
     LOCATIONDETAIL VARCHAR2(200)    not null
 )
 ```
-# Pay
+# PAY
 ### PAYMENT 테이블 
 ```sql
 create table PAYMENT
@@ -251,8 +251,8 @@ create table SPENDINGPOINT
     SPENTAT      DATE          not null
 )
 ```
-# Board
-### Board 테이블 
+# BOARD
+### BOARD 테이블 
 ```sql
 create table BOARD
 (
@@ -269,7 +269,7 @@ create table BOARD
             references USERS
 )
 ```
-### FILES테이블 
+### FILES 테이블 
 ```sql
 create table FILES
 (
@@ -285,7 +285,7 @@ create table FILES
     YOUTUBE_URL VARCHAR2(255)
 )
 ```
-### BOARD_LIKES테이블 
+### BOARD_LIKES 테이블 
 ```sql
 create table BOARD_LIKES
 (
@@ -299,7 +299,7 @@ create table BOARD_LIKES
 )
 ```
 
-### BOARD_COMMENT테이블 
+### BOARD_COMMENT 테이블 
 ```sql
 create table BOARD_COMMENT
 (
@@ -317,8 +317,8 @@ create table BOARD_COMMENT
 )
 ```
 
-# Reviews
-### REVIEWS테이블 
+# REVIEWS 
+### REVIEWS 테이블 
 ```sql
 create table REVIEWS
 (
@@ -335,7 +335,7 @@ create table REVIEWS
 )
 ```
 
-### PLACES테이블 
+### PLACES 테이블 
 ```sql
 create table PLACES
 (
