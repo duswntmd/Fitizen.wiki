@@ -269,8 +269,6 @@ create table BOARD
             references USERS
 )
 ```
-
-# Files
 ### FILES테이블 
 ```sql
 create table FILES
@@ -287,8 +285,6 @@ create table FILES
     YOUTUBE_URL VARCHAR2(255)
 )
 ```
-
-# Board_Likes
 ### BOARD_LIKES테이블 
 ```sql
 create table BOARD_LIKES
@@ -303,7 +299,6 @@ create table BOARD_LIKES
 )
 ```
 
-# Board_Comment
 ### BOARD_COMMENT테이블 
 ```sql
 create table BOARD_COMMENT
@@ -340,7 +335,6 @@ create table REVIEWS
 )
 ```
 
-# Places
 ### PLACES테이블 
 ```sql
 create table PLACES
