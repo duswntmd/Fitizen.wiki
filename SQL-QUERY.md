@@ -7,8 +7,9 @@ jaeho
 #
 담당 테이블 
 juseung
+* Users 
 * Board . Comment
-* Reviews
+* KakaoMap . Reviews
 
 
 
