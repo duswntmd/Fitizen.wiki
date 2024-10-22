@@ -449,3 +449,11 @@ create table PLACES
 ```
 
 #
+
+
+### 채팅 메세지
+```sql
+(
+    create sequence msg_seq_SEQ
+)
+```
