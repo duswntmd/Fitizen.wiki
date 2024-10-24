@@ -457,3 +457,18 @@ create table PLACES
     create sequence msg_seq_SEQ
 )
 ```
+### 채팅 알림 태이블 
+```sql 
+create table CHALLALIM
+(
+    ALIMID    NUMBER        not null
+        primary key,
+    USERID    VARCHAR2(100) not null,
+    MESSAGEID NUMBER        not null
+        constraint FK_CHALLALIM_MESSAGE
+            references MESSAGE,
+    SEEN      NUMBER(1) default 0
+)
+
+
+```
