@@ -469,6 +469,7 @@ create table CHALLALIM
             references MESSAGE,
     SEEN      NUMBER(1) default 0
 )
-
+create sequence ALIM_SEQ
+/
 
 ```
