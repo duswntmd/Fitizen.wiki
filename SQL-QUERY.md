@@ -193,19 +193,34 @@ create table CONSULTMESSAGE
 ```sql 
 create table USERS
 (
-    ID         VARCHAR2(100)        not null
-        primary key,
-    PWD        VARCHAR2(100)        not null,
-    NAME       VARCHAR2(100)        not null,
-    EMAIL      VARCHAR2(100)        not null,
-    BIRTH      DATE                 not null,
-    REG_DATE   DATE default SYSDATE not null,
+    USERNAME   VARCHAR2(100) not null
+        constraint PK_USER
+            primary key,
+    PASSWORD   VARCHAR2(100) not null,
+    NAME       VARCHAR2(100) not null,
+    EMAIL      VARCHAR2(100) not null,
+    BIRTH      DATE          not null,
+    REG_DATE   DATE default SYSDATE,
     UP_DATE    DATE,
-    IS_TRAINER CHAR default 'N'     not null
+    IS_TRAINER CHAR
         constraint CK_IS_TRAINER
-            check (IS_TRAINER IN ('Y', 'N'))
+            check (IS_TRAINER IN ('Y', 'N')),
+    ENABLED    NUMBER(1)
+        constraint USERS_CHECK_ENABLED
+            check (ENABLED IN (1, 0))
 )
 ```
+### AUTHORITIES 테이블
+```sql 
+create table AUTHORITIES
+(
+    USERNAME  VARCHAR2(50)
+        constraint FK_AUTHORITIES_USERS
+            references USERS,
+    AUTHORITY VARCHAR2(50)
+)
+```
+
 ### TRAINERS 테이블
 ```sql 
 create table TRAINERS
