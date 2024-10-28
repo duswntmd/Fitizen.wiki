@@ -15,9 +15,74 @@
               2번 되는가 
 
        가설2 - 동일한 세션이 중복 되는가
-       가설3 - 설마 맥북이여서?
+       
 해결- 
+```java
+// 챌린지
+        // 동일한 roomId에 있는 사용자들에게만 메시지 전송
+        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId)) {
+            for (WebSocketSession ss : roomMap.get(roomId).values()) {
+                if (ss.isOpen()) {  // 세션이 열려 있는지 확인
+                    ss.sendMessage(message);
 
+                    data.setSenderId(user.getId());
+                    data.setRoomId(Integer.parseInt(roomId));
+                    data.setMessage(msg != null ? msg : "");
+                    data.setImg(img != null ?  originImgName: "");
+                    data.setUImg(img != null ? UUIDImgName: "");
+                    data.setSentAt(LocalDateTime.now());
+
+                    // 알림 서비스 도입
+                    List<String> users =pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
+                    chatService.saveChallMessage(data,users);
+                    // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
+                    for (String id : users) {
+                        if (!id.equals(user.getId())) {
+                            alarmHandler.notifyUnreadCountsToUser(id);
+                        }
+                    }
+
+                }
+            }
+        }
+
+```
+같은 방 사용자에게 메세지를 전달하는 for문에 저장로직을 넣었음... 즉 인원수에 비례하여 자장이 n번됨.. 정말 멍청 그자체였다 .
+```java
+// 챌린지
+// 동일한 roomId에 있는 사용자들에게만 메시지 전송
+        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId))
+        {
+            for (WebSocketSession ss : roomMap.get(roomId).values())
+            {
+                if (ss.isOpen())
+                {  // 세션이 열려 있는지 확인
+                    ss.sendMessage(message);  // 메시지 전송
+                }
+            }
+            // 메시지 저장 (한 번만 실행)
+            data.setSenderId(user.getId());
+            data.setRoomId(Integer.parseInt(roomId));
+            data.setMessage(msg != null ? msg : "");
+            data.setImg(img != null ? originImgName : "");
+            data.setUImg(img != null ? UUIDImgName : "");
+            data.setSentAt(LocalDateTime.now());
+
+            // 알림 서비스 도입 및 메시지 저장
+            List<String> users = pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
+            chatService.saveChallMessage(data, users);
+
+            // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
+            for (String id : users) {
+                if (!id.equals(user.getId())) {
+                    alarmHandler.notifyUnreadCountsToUser(id);
+                }
+            }
+        }
+
+```
+로컬에서는 문제 없었던 이유는....말안해도 알것이다.. 
+느낀점: 로컬환경에서만 테스트하게 되면 웹소캣 같은 양방향 통신시 주의해야하며 테스트를 꼭 진행해야한다.
 # 자세 분석 Ai 개발시 해결과정 적을 것 
 
 # 챗봇 해결과정  적을 것 
