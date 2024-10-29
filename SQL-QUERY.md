@@ -488,3 +488,18 @@ create sequence ALIM_SEQ
 /
 
 ```
+```sql
+
+ -- 상담 메시지 알림 테이블 정의
+CREATE TABLE CONSULTALIM
+(
+    ALIMID    NUMBER        NOT NULL  -- 알림 고유 ID
+        PRIMARY KEY,
+    USERID    VARCHAR2(100) NOT NULL,  -- 알림을 받을 사용자 ID
+    MESSAGEID NUMBER        NOT NULL   -- 관련 메시지 ID
+        CONSTRAINT FK_CONSULTALIM_MESSAGE
+            REFERENCES CONSULTMESSAGE, -- CONSULTMESSAGE 테이블의 MESSAGEID를 참조
+    SEEN      NUMBER(1) DEFAULT 0      -- 메시지 읽음 여부 (0: 안 읽음, 1: 읽음)
+);
+
+```
