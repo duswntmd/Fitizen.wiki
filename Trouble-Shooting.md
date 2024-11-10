@@ -2,14 +2,16 @@
 
 
 # 블랜더 사용법 
+<img width="600" height="400" alt="mp4_flip_03" src="https://github.com/user-attachments/assets/82fc7d91-7a92-4b9a-b5d9-0ffa2803cf83">
 
-- 해상도  x 640 y 480 
-- 프레임 30fps 
-- 프레임 시작 
-- 출력은 /temp 에 저장됨 파일형식 F mpeg video 
-- 인코딩 mpeg-4 
-- 파일 -> new -> viedo editing  -> 저장하지 않음 -> 추가 -> movie -> desktop -> 영상선택 -> 무비 스크립트 추가  - > 프레임 종료 -> 영상 길이이에 맞춰서 
-- 좌우 반전 하려면 변환 클릭 -> 미러 x 클릭  -> 했다 가정 -> 좌측 상단 랜더 -> 애니메션을 랜더 
+- 해상도: x 640px, y 480px 
+- 프레임: 30fps  
+- 출력위치: 기본위치로 /tmp에 저장됨 필요시 저장소위치 변경
+- 파일형식 및 인코딩: F mpeg video 및 mpeg-4 
+- 파일 -> new -> viedo editing  -> 저장하지 않음(필요시 저장) -> 추가 -> movie -> desktop -> 영상선택 -> 무비 스크립트 추가  
+  - > Frame Range 필요한 영상 길이에 맞춰서 사용 1 ~ N까지 
+- 좌우 반전 하려면 TransForm 클릭 -> 미러 X축 클릭 -> 영상이 반전됨
+- 출력: 좌측 상단 랜더 -> 애니메션을 랜더 -> 지정한 저장소에 저장됨
 
 
 # 자세 분석 Ai 개발시 해결과정 적을 것 
@@ -32,14 +34,14 @@
   
 해결 - 
 ```java
- .dispatcherTypeMatchers(DispatcherType.FORWARD).permitAll()
+ .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
  포워딩된 요청에 대해 인증 없이 모든 사용자에게 접근을 허용
 
 
 스프링 시큐리티 6.0부터 forward 방식 페이지 이동에도 default로 인증이 걸리도록 변경되었다고 한다.)
 RequestMatcher를 사용하여 인가에 걸리지 않게 할 경로를 지정해주자(기억상 antMacher의 ignore를 사용하였었는데 권장하지 않는다고 한다.)
 
-원인 분석 -주승 재ㅐ호
+원인 분석 -주승 재호
 ```
 
 # 채팅 알림 방식 :서버 폴링 vs 웹소캣 
