@@ -1,4 +1,15 @@
 
+# 죄송해요 여러분 전 여기까지 할게요.
+- 기존 테이블에 컬럼 추가 시 여기에 임시로 적을게요  너무 복잡해서 . ㅇㅇ
+```sql
+       PAIDAMOUNT      NUMBER        not null, 변경 
+    point  nummber not null,   변경
+
+    SPENT_POINT NUMBER        not null, 컬럼명 변경 
+
+ALTER TABLE challenge
+ADD entryPoint NUMBER DEFAULT 0 NOT NULL; -- 참여 포인트 (관리자 챌린지 작성시) 
+```
 담당 테이블 
 jaeho 
 * Challenge 
@@ -251,7 +262,8 @@ create table PAYMENT
         references USERS,
     IMPUID      VARCHAR2(255) not null,
     MERCHANTUID VARCHAR2(255) not null,
-    AMOUNT      NUMBER        not null,
+    PAIDAMOUNT      NUMBER        not null,
+    point  nummber not null,
     PAIDAT      DATE          not null
 )
 ```
@@ -263,7 +275,7 @@ create table SPENDINGPOINT
         primary key,
     USERID       VARCHAR2(255) not null
         references USERS,
-    SPENT_AMOUNT NUMBER        not null,
+    SPENT_POINT NUMBER        not null,
     SPENTAT      DATE          not null
 )
 ```
