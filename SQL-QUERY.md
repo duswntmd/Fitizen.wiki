@@ -2,9 +2,10 @@
 # 죄송해요 여러분 전 여기까지 할게요.
 - 기존 테이블에 컬럼 추가 시 여기에 임시로 적을게요  너무 복잡해서 . ㅇㅇ
 ```sql
+결제 테이블 
        PAID_AMOUNT      NUMBER        not null, 변경 
     point  nummber not null,   변경
-
+포인트 사영테이블
     SPENT_POINT NUMBER        not null, 컬럼명 변경 
 
 ALTER TABLE challenge
