@@ -7,7 +7,7 @@
     point  nummber not null,   변경
 포인트 사영테이블
     SPENT_POINT NUMBER        not null, 컬럼명 변경 
-
+JOINDATE    DATE          not null,
 ALTER TABLE challenge
 ADD entryPoint NUMBER DEFAULT 0 NOT NULL; -- 참여 포인트 (관리자 챌린지 작성시) 
 ```
