@@ -2,6 +2,25 @@
 # 죄송해요 여러분 전 여기까지 할게요.
 - 기존 테이블에 컬럼 추가 시 여기에 임시로 적을게요  너무 복잡해서 . ㅇㅇ
 ```sql
+CREATE TABLE orders (
+    orderId NUMBER NOT NULL,                    
+    userId VARCHAR2(100 CHAR) NOT NULL,           
+    impUid VARCHAR2(100 CHAR) NOT NULL,          
+    merchantUid VARCHAR2(100 CHAR) NOT NULL,     
+    totalPrice NUMBER NOT NULL,                 
+    paidAt DATE NOT NULL,                       
+    PRIMARY KEY (orderId),                      
+    CONSTRAINT fk_users FOREIGN KEY (userId)     
+        REFERENCES users(username)                 
+);
+
+create sequence order_seq
+/
+```
+
+
+
+```sql
 결제 테이블 
        PAID_AMOUNT      NUMBER        not null, 변경 
     point  nummber not null,   변경
