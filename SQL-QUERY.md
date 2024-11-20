@@ -17,6 +17,24 @@ CREATE TABLE orders (
 create sequence order_seq
 /
 ```
+```sql
+CREATE TABLE orderProducts (
+    id NUMBER NOT NULL PRIMARY KEY,                         
+    orderId NUMBER NOT NULL,                                
+    productId NUMBER NOT NULL,                              
+    qty NUMBER NOT NULL,                                   
+    productName VARCHAR2(255 CHAR) NOT NULL,               
+    price NUMBER NOT NULL,                                  
+    totalPrice NUMBER NOT null,
+    CONSTRAINT fk_order FOREIGN KEY (orderId)              
+        REFERENCES orders(orderId),
+    CONSTRAINT fk_product FOREIGN KEY (productId)           
+        REFERENCES product(prId)
+);
+
+create sequence orderPay_seq
+/
+```
 
 
 
