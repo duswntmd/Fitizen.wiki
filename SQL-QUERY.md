@@ -14,6 +14,9 @@ CREATE TABLE orders (
         REFERENCES users(username)                 
 );
 
+ALTER TABLE orders ADD is_cancelled NUMBER(1) DEFAULT 0 NOT NULL;
+
+
 create sequence order_seq
 /
 ```
