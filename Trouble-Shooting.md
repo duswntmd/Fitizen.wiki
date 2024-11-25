@@ -1,5 +1,13 @@
 개발하면서 오류나 구현하는데 문제점 뭐 있는지 적어주세요 : 작성은 개인 자유
+# 프론트 엔드에서 
 
+Spring Boot에서 URL 파라미터의 기본 처리 방식
+무시되는 경우:
+
+컨트롤러 메서드에 해당 파라미터가 없더라도 Spring은 이를 자동으로 무시합니다.
+예: /user/myPage?activeTab=myChallengeList 요청이 들어와도 컨트롤러가 아래와 같은 형태라면 activeTab은 무시됩니다.
+
+나중에 쓸거임
 
 # 블랜더 사용법 
 <img width="600" height="400" alt="mp4_flip_03" src="https://github.com/user-attachments/assets/82fc7d91-7a92-4b9a-b5d9-0ffa2803cf83">
