@@ -1,4 +1,20 @@
 개발하면서 오류나 구현하는데 문제점 뭐 있는지 적어주세요 : 작성은 개인 자유
+```sql
+병합시 가장 많이 발생하는건 시퀸스 문제가 대다수.
+이유 테스트 목적으로 임의로 데이터 삽입시 . 
+SELECT 
+    CONSTRAINT_NAME, 
+    TABLE_NAME, 
+    COLUMN_NAME
+FROM 
+    ALL_CONS_COLUMNS
+WHERE 
+    CONSTRAINT_NAME = 'SYS_C008331'; 제약 조건 오류 발생시  해당 제약 조건 검색 어떤 조건인지 확인 가능하여 오류 수정을 원활하게 가능하다.
+
+
+SELECT TRAINER_SEQ.CURRVAL AS CURRVAL, TRAINER_SEQ.NEXTVAL AS NEXTVAL FROM DUAL; 시퀸스값 뽑기
+```
+
 # 프론트 엔드에서 
 
 Spring Boot에서 URL 파라미터의 기본 처리 방식
