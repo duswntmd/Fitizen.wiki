@@ -3,6 +3,14 @@
 - 기존 테이블에 컬럼 추가 시 여기에 임시로 적을게요  너무 복잡해서 . ㅇㅇ
 ```sql
 트레이너 테이블 awards?->Introduction 컬럼명 변경
+
+
+
+ALTER TABLE Trainers
+ADD profile_image VARCHAR2(255);
+
+ALTER TABLE Trainers
+ADD background_image VARCHAR2(255);
 ```
 ```sql
 ALTER TABLE TRAINERCONSULTATION
