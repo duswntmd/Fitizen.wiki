@@ -4,6 +4,23 @@
 ```sql
 트레이너 테이블 awards?->Introduction 컬럼명 변경
 
+```sql 
+Q&A게시판 테이블
+create table QNABOARD
+(
+    QID      NUMBER not null
+        constraint QNABOARD_PK
+            primary key,
+    TITLE    VARCHAR2(120),
+    AUTHOR   VARCHAR2(50),
+    CONTENTS VARCHAR2(2000),
+    COMMENTS VARCHAR2(2000),
+    QDATE    DATE
+)
+
+Q&A 시퀀스
+create sequence QNA_SEQ
+    nocache
 
 
 ALTER TABLE Trainers
