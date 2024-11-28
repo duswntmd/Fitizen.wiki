@@ -17,7 +17,45 @@ create table QNABOARD
 
 Q&A 시퀀스
 create sequence QNA_SEQ
+    nocache ```
+
+```sql
+Proudct 테이블
+(
+    PRID    NUMBER not null
+        primary key,
+    PRNAME  VARCHAR2(255),
+    PRPRICE NUMBER,
+    PRDESC  VARCHAR2(2000),
+    PRIMAGE VARCHAR2(2000),
+    STOCK   NUMBER
+)
+
+product 시퀀스
+create sequence PRODUCT_SEQ
     nocache
+```
+
+```sql
+CART_ITEM 테이블
+create table CART_ITEM
+(
+    CART_ID       NUMBER        not null
+        primary key,
+    PRODUCT_ID    NUMBER        not null
+        constraint PROD_ID
+            references PRODUCT,
+    QTY           NUMBER        not null,
+    PRICE         NUMBER        not null,
+    USER_ID       VARCHAR2(255) not null,
+    PRODUCT_NAME  VARCHAR2(255) not null,
+    PRODUCT_PRICE NUMBER        not null
+)
+
+cart_item 시퀀스
+create sequence CART_ITEM_SEQ
+```
+
 ```sql
 트레이너 테이블 awards?->Introduction 컬럼명 변경
 
@@ -30,6 +68,7 @@ ADD profile_image VARCHAR2(255);
 ALTER TABLE Trainers
 ADD background_image VARCHAR2(255);
 ```
+
 ```sql
 ALTER TABLE TRAINERCONSULTATION
 DROP COLUMN ISPAID;
