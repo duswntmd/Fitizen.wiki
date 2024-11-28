@@ -17,7 +17,8 @@ create table QNABOARD
 
 Q&A 시퀀스
 create sequence QNA_SEQ
-    nocache ```
+    nocache
+ ```
 
 ```sql
 Proudct 테이블
