@@ -1,4 +1,28 @@
 개발하면서 오류나 구현하는데 문제점 뭐 있는지 적어주세요 : 작성은 개인 자유
+#NVL 
+```sql
+
+트레이너 상세정보에서 트레이너 유저가 프로필 이미지 , 배경이미지를 등록한다 근데 둘중 하나만 하거나 둘다 원래 기존 이미지를 쓸거면 조건문이 필요하다
+1. <if test ~     오류가 발생한다 코드상 문제는 없는데 왜 ..
+2.NVL 로 바꿈 간결해짐     자바 null 오라클 null 다름 자바에서"" 처리함 오라클 빈 문자열 = "" 은 NULL활용 
+
+
+
+  <update id="updateInfo" parameterType="com.sku.fitizen.domain.Trainer.Trainer">
+        UPDATE TRAINERS
+        SET
+            WORKPLACENAME = #{workPlaceName},
+            LOCATION = #{location},
+            WORKYEARS = #{workYears},
+            INTRODUCTION = #{introduction},
+            PROFILE_IMAGE = NVL(#{profileImage}, PROFILE_IMAGE),
+            BACKGROUND_IMAGE = NVL(#{backGroundImage}, BACKGROUND_IMAGE)
+
+        WHERE USERID = #{userId}
+    </update>
+```
+
+
 #정말 큰일이다 
 ```sql
 챌린지 id(pk)    - 참여자 테이블 -  참여자 채팅 메세지 - 메세지 알림 
