@@ -1,6 +1,35 @@
 
 # 죄송해요 여러분 전 여기까지 할게요.
 - 기존 테이블에 컬럼 추가 시 여기에 임시로 적을게요  너무 복잡해서 . ㅇㅇ
+```sql
+
+
+CREATE TABLE rewards (
+    rewardid       NUMBER NOT NULL , -- 고유 식별자
+    userid         VARCHAR2(255) NOT NULL,                         -- 유저 ID
+    challengeid    NUMBER NOT NULL,                                -- 챌린지 ID
+    rewardpoints   NUMBER NOT NULL,                                -- 지급된 포인트
+    rewarddate     DATE DEFAULT SYSDATE NOT NULL,                  -- 지급 날짜 (기본값: 현재 날짜)
+    CONSTRAINT pkchallengerewards PRIMARY KEY (rewardid),          -- 기본 키 설정
+    CONSTRAINT fkparticipation FOREIGN KEY (userid, challengeid)   -- 외래 키 설정
+        REFERENCES participation (userid, challengeid) 
+                    
+);
+
+
+
+
+
+
+
+
+
+
+
+orders 추가  usePoint number 0 
+ALTER TABLE challenge
+ADD isended NUMBER(1) DEFAULT 0;
+```
 ```sql 
 Q&A게시판 테이블
 create table QNABOARD
