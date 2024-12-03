@@ -16,6 +16,12 @@ CREATE TABLE rewards (
                     
 );
 
+-- auto-generated definition
+create sequence REWARD_SEQ
+/
+
+
+
 
 
 
