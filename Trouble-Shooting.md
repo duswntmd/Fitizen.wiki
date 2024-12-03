@@ -1,5 +1,5 @@
 개발하면서 오류나 구현하는데 문제점 뭐 있는지 적어주세요 : 작성은 개인 자유
-orders 추가  usePoint number 0 
+
 # 사설https
 localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
 
