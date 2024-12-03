@@ -35,6 +35,9 @@ create sequence REWARD_SEQ
 orders 추가  usePoint number 0 
 ALTER TABLE challenge
 ADD isended NUMBER(1) DEFAULT 0;
+
+ALTER TABLE challenge
+ADD isrewarded NUMBER(1) DEFAULT 0;
 ```
 ```sql 
 Q&A게시판 테이블
