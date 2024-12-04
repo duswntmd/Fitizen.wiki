@@ -260,7 +260,46 @@ thymeleaf 사용할때는 html에 조건문 한줄 넣어주면 됐는데 jsp에
     <p>관리자만 댓글을 추가할 수 있습니다</p>
 </div>
 ```
+위 html은 별도 설정 안해줘도  로그인한 사용자의 Role을 가져오는데
+```
+<!--잘못 사용한 코드1, 세션에 저장된 role이 admin과 같으면 보이게하기 -->
+<c:if test="${sessionScope.role eq 'admin'}">
+        <a href="shop/addProduct">상품 추가하기</a>
+    </c:if>
 
+<!--잘못 사용한 코드2, 시큐리티에서 권한 확인, taglib필요함(근데 넣어도 안됨(?))-->
+<div sec:authorize="hasRole('ROLE_ADMIN')">
+        <a href="/shop/addProduct">상품 추가하기</a>
+    </div>
+```
+위 jsp코드는 role이 null이거나 아예 페이지 에러가나버린다.
 
+해결한 코드
 
+shopController.jsp
+```
+@GetMapping("")
+    public String list(Authentication authentication, Model model, HttpSession session) {
+        if (authentication != null) {
+            // 사용자 권한 리스트 가져오기
+            for (GrantedAuthority authority : authentication.getAuthorities()) {
+                if (authority.getAuthority().equals("ROLE_ADMIN")) {
+                    model.addAttribute("userRole", "ROLE_ADMIN");
+                    break;
+                }
+            }
+        }
+        String userId = (String) session.getAttribute("userId");
+        model.addAttribute("list",shopService.getAllProducts());
+        return "shopList";
+    }
+```
 
+shopList.jsp
+```
+
+    <c:if test="${userRole == 'ROLE_ADMIN'}">
+            <a href="shop/addProduct">상품 추가하기</a>
+    </c:if>
+```
+컨트롤러에서 role확인한다음 admin이면 모델에 저장해서 jsp에 넘겨준다.(다른 사용자는 넘겨줄 필요가 없어서 안넘김)
