@@ -24,5 +24,15 @@
 | 2     | 질문 추가        | POST        |    /add|                   |     |
 | 3     | 질문 상세    | POST      | /detail   |   | |
 | 4     | 질문에 답변  | GET       | /comment   |    |   |
+|||||||
 
+### 운동추천
+
+### **Base Path:** `""`
+
+| Index | 기능 | Http Method | 요청 URL | reques  | Description|
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 0     | 맞춤운동 찾기    | GET     |/findME|      |맞춤운동 찾기 질문 |
+| 1     | 결과창        | GET        |/findResult|      |맞춤운동 결과 표시 |
+| 2     | 운동상세정보        | GET |    /exerciseDetail|                 |  운동설명   |
 |||||||
