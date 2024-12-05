@@ -1,6 +1,6 @@
 # API 명세서
 
-### CHALLENG
+### CHALLENGE
 
 ### **Base Path:** `/challenge`
 
