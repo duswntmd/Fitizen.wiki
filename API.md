@@ -47,6 +47,17 @@
 | 1     |  상품상세정보 | GET        |//shopDetail/{prid}|   prid   |상품 번호를 가져와서 표시 |
 | 2     | 상품삭제        | DELETE |    /delete/{prid}|      prid   |  상품 번호를 가져와서 삭제 |
 | 3     | 상품추가        | GET |    /addProduct|                 |  관리자만 사용가능 |
-| 3     | 상품추가        | POST |    /add|                 |  관리자만 사용가능 |
-| 3     | 장바구니에 상품 추가   | POST |    /cart/add|                 |   |
+| 4     | 상품추가        | POST |    /add|                 |  관리자만 사용가능 |
+| 5     | 장바구니에 상품 추가   | POST |    /cart/add|                 |   |
+|||||||
+
+### 장바구니
+
+### **Base Path:** `cart`
+
+| Index | 기능 | Http Method | 요청 URL | reques  | Description|
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 0     | 장바구니 목록    | GET     |""|      | |
+| 1     | 장바구니 상품개수 수정        | POST |/update|      | |
+| 2     | 장바구니 상품 삭제        | POST |    /delete|                 |    |
 |||||||
