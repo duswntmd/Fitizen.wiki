@@ -36,3 +36,17 @@
 | 1     | 결과창        | GET        |/findResult|      |맞춤운동 결과 표시 |
 | 2     | 운동상세정보        | GET |    /exerciseDetail|                 |  운동설명   |
 |||||||
+
+### 상점
+
+### **Base Path:** `/shop`
+
+| Index | 기능 | Http Method | 요청 URL | reques  | Description|
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 0     | 상점리스트    | GET     |/findME|      |맞춤운동 찾기 질문 |
+| 1     |  상품상세정보 | GET        |//shopDetail/{prid}|   prid   |상품 번호를 가져와서 표시 |
+| 2     | 상품삭제        | DELETE |    /delete/{prid}|      prid   |  상품 번호를 가져와서 삭제 |
+| 3     | 상품추가        | GET |    /addProduct|                 |  관리자만 사용가능 |
+| 3     | 상품추가        | POST |    /add|                 |  관리자만 사용가능 |
+| 3     | 장바구니에 상품 추가   | POST |    /cart/add|                 |   |
+|||||||
