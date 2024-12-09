@@ -53,7 +53,7 @@
 
 ### 장바구니
 
-### **Base Path:** `cart`
+### **Base Path:** `/cart`
 
 | Index | 기능 | Http Method | 요청 URL | reques  | Description|
 |:-----:|:----|:-----------:|---------|---------|------------|
