@@ -1,4 +1,4 @@
-
+```sql
 create sequence CHALL_SEQ
     nocache
 /
@@ -542,4 +542,4 @@ create table VIDEO_ANALYSIS
     AIANSWER      VARCHAR2(4000)
 )
 /
-
+```
