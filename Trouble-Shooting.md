@@ -1,4 +1,30 @@
 개발하면서 오류나 구현하는데 문제점 뭐 있는지 적어주세요 : 작성은 개인 자유
+# aws 오류 보고 
+
+```sql
+
+1.cmd 오류 cannot find simbol error
+get~() set~() 등등 해결못함 
+
+2. 인텔리제이 project st~  빌드 방식 
+
+java -jar <>.jar 오류 
+
+dataSource 오류 
+jdk 오류 인줄알았지만 해결 못함 
+
+3.인텔리제이 우측 maven clean and packaging 오류 
+
+특정 페이지만 로드되고 나머진 못찾음 
+
+4. Main-class : fitizenAplication
+   정보있는 .txt파일 생성후 .jar 파일 생성시 오류  class 못찾음
+
+
+—————해결하면 적자. 
+
+오류분석자 :연주승 정재호
+```
 
 # 사설https
 localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
