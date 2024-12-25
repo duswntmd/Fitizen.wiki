@@ -367,3 +367,71 @@
 <sub>작성자 : 연주승</sub>
 
 ---
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+# 🔧 **JSP에서 권한 확인 문제 해결 과정**
+
+### **상황 (Situation)**
+- Thymeleaf를 사용할 때는 HTML에 조건문을 한 줄만 넣어주면 로그인한 사용자의 Role을 쉽게 확인할 수 있었다.
+- 하지만 JSP에서 같은 방식으로 조건문을 작성했을 때, Role을 제대로 받아오지 못하고 페이지가 에러가 발생하거나 null 값이 나오는 문제가 발생했다.
+
+### **원인 (Reason)**
+
+```
+<!--잘못 사용한 코드1, 세션에 저장된 role이 admin과 같으면 보이게하기 -->
+<c:if test="${sessionScope.role eq 'admin'}">
+        <a href="shop/addProduct">상품 추가하기</a>
+    </c:if>
+```
+```
+<!--잘못 사용한 코드2, 시큐리티에서 권한 확인, taglib필요함(근데 넣어도 안됨(?))-->
+<div sec:authorize="hasRole('ROLE_ADMIN')">
+        <a href="/shop/addProduct">상품 추가하기</a>
+    </div>
+```
+
+1. **JSP에서 Role을 세션에서 제대로 가져오지 못함**
+   - Thymeleaf에서는 `#authorization.expression('!hasRole(''ROLE_ADMIN'')')`을 사용하여 Role을 확인하는 방식이 가능했으나, JSP에서는 이를 직접 세션에서 가져와야 했기 때문에 권한 정보를 제대로 받아오지 못했다.
+   
+2. **Spring Security Taglib를 사용할 때 발생하는 문제**
+   - `sec:authorize` 태그를 사용하려 했지만, Spring Security의 설정이 JSP에서 제대로 작동하지 않아 Role 정보를 가져오지 못하고 페이지 에러가 발생했다.
+
+### **해결 (Solution)**
+
+1. **Controller에서 Role 확인 후 Model에 저장**
+   > Authentication 객체를 사용하여 로그인한 사용자의 권한을 확인하고, `ROLE_ADMIN` 권한이 있을 경우 해당 정보를 `model`에 저장하여 JSP로 전달했다.
+   
+```java
+   @GetMapping("")
+   public String list(Authentication authentication, Model model, HttpSession session) {
+       if (authentication != null) {
+           // 사용자 권한 리스트 가져오기
+           for (GrantedAuthority authority : authentication.getAuthorities()) {
+               if (authority.getAuthority().equals("ROLE_ADMIN")) {
+                   model.addAttribute("userRole", "ROLE_ADMIN");
+                   break;
+               }
+           }
+       }
+       String userId = (String) session.getAttribute("userId");
+       model.addAttribute("list", shopService.getAllProducts());
+       return "shopList";
+   }
+```
+
+2. JSP에서 Role 확인
+
+```java
+
+<c:if test="${userRole == 'ROLE_ADMIN'}">
+    <a href="shop/addProduct">상품 추가하기</a>
+</c:if>
+
+```
+---
