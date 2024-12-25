@@ -211,51 +211,89 @@
 <br>
 <br>
 
+---
 
+# 🔧Kakao map API 동작 오류 
 
-# 사설https
-localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
+### 상황 (Situation)
+- localhost 환경에서는 정상 동작하였지만 ip주소(다른 컴퓨터)로 들어갈 시 동작하지 않았다  
 
+### 원인 (Reason)
+
+> https 환경이 갖춰줘야 한다 
 
 ![스크린샷 2024-11-25 112106](https://github.com/user-attachments/assets/79e53c5b-64c2-48e3-aa0c-c3bf8a77fe31)
+> 사설 https keystore.p12를 Spring Boot에 적용 kakaoMap이 정상 동작 하였으나 FastApi SSL오류 발생 
 
 
-사설 https keystore.p12를 Spring Boot에 적용 kakaoMap동작확인 정상동작함 Spring securite에도 사용하겠다고 적용 -> 문제 발생 FastApi SSL오류 통신 불가
-https가 없으면 평문으로 데이터가 움직이는데 중간에 가로채면 취약하기에 사용해야함 오류를 고치기위히 임시https 허가증을 체인하여 암호화해 가짜인증을 발급 ->
-CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용됨 -> AWS올리면서 https로 해결 
+### 해결 (Solution)
+> https가 없으면 평문으로 데이터가 움직이는데 중간에 가로채면 취약하기에 사용해야함 오류를 고치기위히 임시https 허가증을 체인하여 암호화해 가짜인증을 발급
+> CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용됨
+> AWS배포과정에서  Nginx https로 해결해야만 함 
+
+<sub>해결완료: 연주승</sub>
 
 
+---
 
+<br>
+<br>
+<br>
+<br>
 
-## 🔧자세 분석 AI 개발 해결과정
-이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
-ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
-개발은 노트북과 데스크톱을 이용하였고 Spring Boot서버와 Ai서버를 나누어 사용했다
-Ai를 돌리던중 GPU부족으로 3060으로 대체하여 돌렸다 (vram중요) 
+---
 
-```
-HttpRequest request = HttpRequest.newBuilder()
+# 🔧 **자세 분석 AI 개발 해결과정**
+
+### **상황 (Situation)**
+- 이더넷 IP를 확인한 후 C 클래스 IP 대역을 사용하는 것을 확인했다.
+- `ping`을 통해 내부 컴퓨터 간의 통신이 가능함을 확인했다.
+- 개발은 노트북과 데스크톱을 이용하여, Spring Boot 서버와 AI 서버를 나누어 사용했다.
+- AI를 실행하는 중에 GPU 부족 문제로 RTX 3060으로 대체하여 실행했다 (vRAM이 중요한 요소).
+
+### **원인 (Reason)**
+1. **Spring Boot와 FastAPI 간의 통신 문제**
+   - FastAPI 서버와 Spring Boot 서버 간의 데이터가 제대로 전달되지 않는 문제가 발생했다.
+   - FastAPI에서 HTTP 버전이 1.1로 설정되어 있음을 확인하고, 이를 Spring Boot와 호환되도록 수정했다.
+   
+2. **동영상 전송 문제**
+   - Spring Boot에서 분석한 동영상이 FastAPI 서버로 전송되지 않았다.
+   - 동영상이 FastAPI 서버에서 제대로 저장되고, URL을 통해 접근할 수 있는지 확인한 후 문제를 파악했다.
+   
+### **해결 (Solution)**
+
+1. **FastAPI와 Spring Boot 간의 통신 문제 해결**
+    - FastAPI에서 HTTP 1.1을 사용하고 있었는데, 이를 Spring Boot 서버와 호환되도록 `.version(HttpClient.Version.HTTP_1_1)`을 설정하여 해결했다.
+   
+    ```java
+    HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(pythonServerUrl + "analyzevideo"))
                     .header("Content-Type", "application/json")
                     .version(HttpClient.Version.HTTP_1_1)
                     .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
-```
+    ```
 
-Spring Boot와 FastApi간의 서로간의 통신에서 데이터가 안넘어가는 것을 확인했다
-FastApi버전이 HTTP_1_1인 것을 확인 json요청으로 보내고 .version(HttpClient.Version.HTTP_1_1) 버전을 맞추어 해결하였다.
+2. **동영상 전송 문제 해결**
+    - FastAPI 서버에서 동영상을 Spring Boot로 전송하려고 했으나 전송이 되지 않았다.
+    - 이를 해결하기 위해 다음과 같은 사항들을 점검했다:
+      1. **FastAPI 서버에서 동영상 파일이 제대로 저장되지 않았는지 확인**: 파일 탐색기를 통해 동영상이 실제로 저장되어 있는지 확인.
+      2. **FastAPI 서버에서 동영상이 URL로 정상적으로 보여지는지 확인**: 동영상이 정상적으로 실행되고 있는지 테스트.
+      3. **FastAPI 서버에서 Spring Boot로의 URL을 통한 동영상 전송이 정상적으로 이루어지는지 확인**.
 
-```
-fourcc = cv2.VideoWriter_fourcc(*H264)
-```
-Spring Boot에서 동영상을 받은 후 분석한 영상을 넘기는 과정에서 영상이 안넘어 오는 현상을 확인
-가설 
-FastApi서버에서 URL로 영상이 Spring Boot로 안넘어 가는가? -> CRUL로 실제 데이터를 전송 200요청성공 O
-FastApi서버에서 동영상이 저장이 안되어 있는가? -> 파일 탐색기를 통해서 영상의 유무확인 O
-FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상의 실행 확인 O
-3가지를 확인 후 코드 재확인 
-동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
--> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
+    - 동영상 인코딩 문제로 인해 Spring Boot로 전송되지 않음을 확인했다.
+    - 동영상 인코딩을 OpenCV에서 사용하는 H264 포맷으로 변환한 후 전송을 시도했다.
+    - 구글에서 동영상 인코딩 변환기를 사용하여 H264 포맷으로 변환하고, Spring Boot에 성공적으로 전송했다.
+
+    ```python
+    fourcc = cv2.VideoWriter_fourcc(*'H264')  # H264로 인코딩 설정
+    ```
+
+3. **H264 모델 버전 불일치 문제 해결**
+    - H264 모델 버전 불일치로 인해 서버에서 요청에 대한 응답이 없었다.
+    - 이를 해결하기 위해 H264 모델을 올바른 버전으로 다운로드한 후 다시 시도하여 동영상 전송이 성공적으로 완료되었다.
+
+<sub>작성자 : 연주승</sub>
 
 ---
 
@@ -293,5 +331,7 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 ### 출력
 1. **Render** → **Render Animation**  
    - 지정한 저장소에 저장됨
+
+<sub>작성자 : 연주승</sub>
 
 ---
