@@ -20,6 +20,30 @@
 
 ---
 
+# 🔧 AWS 배포 전 .JAR 파일 만드는 과정에서 오류 발생 
+
+### 상황 (Situation)
+- CMD 오류:  cannot find simbol error , get~() set~() 등등 
+- 인텔리제이로 .JAR파일 생성시 dataSource 오류 (jdk 오류인줄 알았지만 해결하지 못함,특정 페이지만 로드되고 다른 페이지는 못찾고 있다...)
+-  Main-class : fitizenAplication
+   정보있는 .txt파일 생성후 .jar 파일 생성시 오류  class 못찾음
+
+### 원인 (Reason)
+
+- 특정 페이지가 안보였던 건 .jsp 페이지 였다. 해결하기위해 .jar대신 .war 파일로 생성하여 오류를 해결했다.
+- cannot find simbol error 은 웹소캣 테스트 과정에서 문제가 생겼다 
+
+### 해결 (Solution)
+
+> mvn clean install -DskipTests
+
+```java
+<packaging>war</packaging> <!-- WAR로 설정 -->
+```
+
+<sub>해결완료: 정재호</sub>
+
+---
 
 
 ## 🔧자세 분석 AI 개발 해결과정
@@ -61,32 +85,6 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 
 ```
 
-# aws 오류 보고 
-
-```sql
-
-1.cmd 오류 cannot find simbol error
-get~() set~() 등등 해결못함 
-
-2. 인텔리제이 project st~  빌드 방식 
-
-java -jar <>.jar 오류 
-
-dataSource 오류 
-jdk 오류 인줄알았지만 해결 못함 
-
-3.인텔리제이 우측 maven clean and packaging 오류 
-
-특정 페이지만 로드되고 나머진 못찾음 
-
-4. Main-class : fitizenAplication
-   정보있는 .txt파일 생성후 .jar 파일 생성시 오류  class 못찾음
-
-
-—————해결하면 적자. 
-
-오류분석자 :  정재호
-```
 
 # 사설https
 localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
