@@ -14,15 +14,7 @@
 - jsp 형꺼 없애보리기 
 - 블랜더 사용법 
 
-## [API](https://github.com/duswntmd/Fitizen/wiki/API)
-
-<details>
-<summary>테스트</summary>
-
-- 1
-- 2
-
-</details>
+## [API 명세서](https://github.com/duswntmd/Fitizen/wiki/API)
 
 ## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
 - AI 자세분석
