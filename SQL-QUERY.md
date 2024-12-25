@@ -499,7 +499,6 @@ create sequence PAYMENT_SEQ
 
 create sequence PROOF_SEQ
 
-
 create sequence PROOFCOMMENT_SEQ
 
 create sequence BOARD_SEQ
