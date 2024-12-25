@@ -1,3 +1,35 @@
+# 자세 분석 Ai 개발 해결과정
+이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
+ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
+개발은 노트북과 데스크톱을 이용하였고 Spring Boot서버와 Ai서버를 나누어 사용했다
+Ai를 돌리던중 GPU부족으로 3060으로 대체하여 돌렸다 (vram중요) 
+
+```
+HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(pythonServerUrl + "analyzevideo"))
+                    .header("Content-Type", "application/json")
+                    .version(HttpClient.Version.HTTP_1_1)
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+```
+
+Spring Boot와 FastApi간의 서로간의 통신에서 데이터가 안넘어가는 것을 확인했다
+FastApi버전이 HTTP_1_1인 것을 확인 json요청으로 보내고 .version(HttpClient.Version.HTTP_1_1) 버전을 맞추어 해결하였다.
+
+```
+fourcc = cv2.VideoWriter_fourcc(*H264)
+```
+Spring Boot에서 동영상을 받은 후 분석한 영상을 넘기는 과정에서 영상이 안넘어 오는 현상을 확인
+가설 
+FastApi서버에서 URL로 영상이 Spring Boot로 안넘어 가는가? -> CRUL로 실제 데이터를 전송 200요청성공 O
+FastApi서버에서 동영상이 저장이 안되어 있는가? -> 파일 탐색기를 통해서 영상의 유무확인 O
+FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상의 실행 확인 O
+3가지를 확인 후 코드 재확인 
+동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
+-> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
+
+
+
 # aws jupyternote book ai 서버 
 
 ```
