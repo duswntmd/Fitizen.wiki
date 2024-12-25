@@ -143,26 +143,8 @@
 <br>
 <br>
 <br>
+
 ---
-
-# 사설https
-localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
-
-
-![스크린샷 2024-11-25 112106](https://github.com/user-attachments/assets/79e53c5b-64c2-48e3-aa0c-c3bf8a77fe31)
-
-
-사설 https keystore.p12를 Spring Boot에 적용 kakaoMap동작확인 정상동작함 Spring securite에도 사용하겠다고 적용 -> 문제 발생 FastApi SSL오류 통신 불가
-https가 없으면 평문으로 데이터가 움직이는데 중간에 가로채면 취약하기에 사용해야함 오류를 고치기위히 임시https 허가증을 체인하여 암호화해 가짜인증을 발급 ->
-CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용됨 -> AWS올리면서 https로 해결 
-
-
-<br>
-<br>
-<br>
-<br>
-
-
 
 # 🔧트레이너 이미지 2개 저장 시 조건문 에러 
 
@@ -229,6 +211,22 @@ CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용�
 <br>
 <br>
 
+
+
+# 사설https
+localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
+
+
+![스크린샷 2024-11-25 112106](https://github.com/user-attachments/assets/79e53c5b-64c2-48e3-aa0c-c3bf8a77fe31)
+
+
+사설 https keystore.p12를 Spring Boot에 적용 kakaoMap동작확인 정상동작함 Spring securite에도 사용하겠다고 적용 -> 문제 발생 FastApi SSL오류 통신 불가
+https가 없으면 평문으로 데이터가 움직이는데 중간에 가로채면 취약하기에 사용해야함 오류를 고치기위히 임시https 허가증을 체인하여 암호화해 가짜인증을 발급 ->
+CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용됨 -> AWS올리면서 https로 해결 
+
+
+
+
 ## 🔧자세 분석 AI 개발 해결과정
 이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
 ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
@@ -258,6 +256,13 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 3가지를 확인 후 코드 재확인 
 동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
 -> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
+
+---
+
+<br>
+<br>
+<br>
+<br>
 
 ---
 
