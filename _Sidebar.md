@@ -1,7 +1,7 @@
-# Home
-# AI
-# Trouble Shooting 
-# API
-# SQL QUERY
-# ERD
-# Project tree 
+## Home
+## AI
+## Trouble Shooting 
+## API
+## SQL QUERY
+## ERD
+## Project tree 
