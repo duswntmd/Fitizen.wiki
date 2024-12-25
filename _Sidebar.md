@@ -11,8 +11,8 @@
 - NVL 
 - 파이썬 서버 422 에러 
 - 채팅 
-- jsp 잠시 메모장
 - 블랜더 사용법 
+- jsp 유저권한 확인 오류  
 
 ## [API 명세서](https://github.com/duswntmd/Fitizen/wiki/API)
 
