@@ -1,4 +1,5 @@
 # 프로젝트 위키에 오신 것을 환영합니다!
+![KakaoTalk_20241225_131230778](https://github.com/user-attachments/assets/ef34409c-dbdb-40fa-b7ce-86e430766b33)
 
 * 여기서는 프로젝트에 대한 문서와 리소스를 모두 찾을 수 있습니다.
 
