@@ -11,7 +11,7 @@
 - NVL 
 - 파이썬 서버 422 에러 
 - 채팅 
-- jsp 형꺼 없애보리기 
+- jsp 잠시 메모장
 - 블랜더 사용법 
 
 ## [API 명세서](https://github.com/duswntmd/Fitizen/wiki/API)
