@@ -90,89 +90,6 @@
 
 
 ```sql
-create sequence CHALL_SEQ
-    nocache
-/
-
-create sequence CHALLCOMMENT_SEQ
-    nocache
-/
-
-create sequence TRAINER_SEQ
-    nocache
-/
-
-create sequence PAYMENT_SEQ
-/
-
-create sequence PROOF_SEQ
-    nocache
-/
-
-create sequence PROOFCOMMENT_SEQ
-    nocache
-/
-
-create sequence BOARD_SEQ
-    nocache
-/
-
-create sequence BOARD_LIKES_SEQ
-    nocache
-/
-
-create sequence BOARD_COMMENT_SEQ
-/
-
-create sequence FILES_SEQ
-    nocache
-/
-
-create sequence REVIEWS_SEQ
-/
-
-create sequence MSG_SEQ
-/
-
-create sequence CONSULT_SEQ
-/
-
-create sequence ALIM_SEQ
-/
-
-create sequence TMSG_SEQ
-/
-
-create sequence CALIM_SEQ
-/
-
-create sequence SPENT_SEQ
-/
-
-create sequence CART_ITEM_SEQ
-/
-
-create sequence PRODUCT_SEQ
-    nocache
-/
-
-create sequence ORDERPAY_SEQ
-/
-
-create sequence ORDER_SEQ
-/
-
-create sequence REWARD_SEQ
-/
-
-create sequence QNA_SEQ
-    nocache
-/
-
-create sequence SEQ_VIDEO_ANALYSIS
-    nocache
-/
-
 create table USERS
 (
     USERNAME   VARCHAR2(100)        not null,
@@ -633,4 +550,89 @@ create table VIDEO_ANALYSIS
     AIANSWER      VARCHAR2(4000)
 )
 /
+```
+### 시퀸스 
+```sql
+create sequence CHALL_SEQ
+    nocache
+/
+
+create sequence CHALLCOMMENT_SEQ
+    nocache
+/
+
+create sequence TRAINER_SEQ
+    nocache
+/
+
+create sequence PAYMENT_SEQ
+/
+
+create sequence PROOF_SEQ
+    nocache
+/
+
+create sequence PROOFCOMMENT_SEQ
+    nocache
+/
+
+create sequence BOARD_SEQ
+    nocache
+/
+
+create sequence BOARD_LIKES_SEQ
+    nocache
+/
+
+create sequence BOARD_COMMENT_SEQ
+/
+
+create sequence FILES_SEQ
+    nocache
+/
+
+create sequence REVIEWS_SEQ
+/
+
+create sequence MSG_SEQ
+/
+
+create sequence CONSULT_SEQ
+/
+
+create sequence ALIM_SEQ
+/
+
+create sequence TMSG_SEQ
+/
+
+create sequence CALIM_SEQ
+/
+
+create sequence SPENT_SEQ
+/
+
+create sequence CART_ITEM_SEQ
+/
+
+create sequence PRODUCT_SEQ
+    nocache
+/
+
+create sequence ORDERPAY_SEQ
+/
+
+create sequence ORDER_SEQ
+/
+
+create sequence REWARD_SEQ
+/
+
+create sequence QNA_SEQ
+    nocache
+/
+
+create sequence SEQ_VIDEO_ANALYSIS
+    nocache
+/ 
 ```
