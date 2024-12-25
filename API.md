@@ -1,5 +1,23 @@
 # API 명세서
 
+### BOARD
+
+### **Base Path:** `/board`
+
+| Index | 기능             | HTTP Method | 요청 URL             | Request                                   | Description                              |
+|:-----:|------------------|-------------|----------------------|-------------------------------------------|------------------------------------------|
+| 0     | 게시판 목록 조회  | GET         | `/board/list`        | `?pageNum=1&pageSize=5`                  | - 유저가 작성한 게시글 목록 <br> - 페이지네이션 제공 |
+| 1     | 게시판 검색       | GET         | `/board/search`      | `?searchType=title&keyword=test&pageNum=1&pageSize=5` | - 제목, 내용, 작성자 검색 기능 제공 |
+| 2     | 게시판 작성       | POST        | `/board/write`       | `{ "title": "제목", "content": "내용", "files": [...], "youtubeUrls": [...] }` | - 게시글 작성 <br> - 파일 및 유튜브 URL 첨부 가능 |
+| 3     | 게시판 상세 조회  | GET         | `/board/view/{bno}`  | Path: `bno`                              | - 특정 게시글의 상세 정보 조회 |
+| 4     | 게시판 수정       | POST        | `/board/edit`        | `{ "bno": 123, "title": "수정 제목", "content": "수정 내용", "files": [...], "deleteFiles": [...], "youtubeUrls": [...] }` | - 게시글 수정 <br> - 첨부 파일 및 URL 수정 |
+| 5     | 게시판 삭제       | POST        | `/board/delete/{bno}`| Path: `bno`                              | - 게시글 삭제 |
+| 6     | 좋아요 추가       | POST        | `/board/like`        | `{ "bno": 123 }`                         | - 특정 게시글에 좋아요 추가 |
+| 7     | 좋아요 취소       | POST        | `/board/unlike`      | `{ "bno": 123 }`                         | - 특정 게시글의 좋아요 취소 |
+| 8     | 좋아요 수 조회    | GET         | `/board/like-count`  | `?bno=123`                               | - 특정 게시글의 좋아요 수 조회 |
+| 9     | 파일 다운로드     | GET         | `/board/download/{fnum}` | Path: `fnum`                             | - 첨부 파일 다운로드 |
+|||||||
+
 ### CHALLENGE
 
 ### **Base Path:** `/challenge`
