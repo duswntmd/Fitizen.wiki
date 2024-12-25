@@ -1,4 +1,5 @@
 ---
+---
 # 🔧스프링 시큐리티 이슈 
 
 ### 상황 (Situation)
@@ -45,36 +46,88 @@
 
 ---
 
+# 🔧채팅 메세지 백업 시 메세지가 중복으로 발생하는 오류 
 
-## 🔧자세 분석 AI 개발 해결과정
-이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
-ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
-개발은 노트북과 데스크톱을 이용하였고 Spring Boot서버와 Ai서버를 나누어 사용했다
-Ai를 돌리던중 GPU부족으로 3060으로 대체하여 돌렸다 (vram중요) 
+### 상황 (Situation)
+- 로컬 환경에서 다른 세션 2개(2명)이 채팅후 소캣 재 연결 시 메세지가 2개씩 저장되는 현상.
+가설 1: 백업 및 메세지 저장 요청이 2번 되는가 <br>
+가설 2: 동일한 세션이 중복 되는가
+### 원인 (Reason)
+
+```java
+
+        // 동일한 roomId에 있는 사용자들에게만 메시지 전송
+        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId)) {
+            for (WebSocketSession ss : roomMap.get(roomId).values()) {
+                if (ss.isOpen()) {  // 세션이 열려 있는지 확인
+                    ss.sendMessage(message);
+
+                    data.setSenderId(user.getId());
+                    data.setRoomId(Integer.parseInt(roomId));
+                    data.setMessage(msg != null ? msg : "");
+                    data.setImg(img != null ?  originImgName: "");
+                    data.setUImg(img != null ? UUIDImgName: "");
+                    data.setSentAt(LocalDateTime.now());
+
+                    // 알림 서비스 도입
+                    List<String> users =pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
+                    chatService.saveChallMessage(data,users);
+                    // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
+                    for (String id : users) {
+                        if (!id.equals(user.getId())) {
+                            alarmHandler.notifyUnreadCountsToUser(id);
+                        }
+                    }
+
+                }
+            }
+        }
 
 ```
-HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(pythonServerUrl + "analyzevideo"))
-                    .header("Content-Type", "application/json")
-                    .version(HttpClient.Version.HTTP_1_1)
-                    .POST(HttpRequest.BodyPublishers.ofString(json))
-                    .build();
-```
+> 같은 방 사용자에게 메세지를 전달하는 for문에 저장로직을 넣었음... 즉 인원수에 비례하여 자장이 n번됨.. 
 
-Spring Boot와 FastApi간의 서로간의 통신에서 데이터가 안넘어가는 것을 확인했다
-FastApi버전이 HTTP_1_1인 것을 확인 json요청으로 보내고 .version(HttpClient.Version.HTTP_1_1) 버전을 맞추어 해결하였다.
+### 해결 (Solution)
+```java
+
+        // 동일한 roomId에 있는 사용자들에게만 메시지 전송
+        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId))
+        {
+            for (WebSocketSession ss : roomMap.get(roomId).values())
+            {
+                if (ss.isOpen())
+                {  // 세션이 열려 있는지 확인
+                    ss.sendMessage(message);  // 메시지 전송
+                }
+            }
+            // 메시지 저장 (한 번만 실행)
+            data.setSenderId(user.getId());
+            data.setRoomId(Integer.parseInt(roomId));
+            data.setMessage(msg != null ? msg : "");
+            data.setImg(img != null ? originImgName : "");
+            data.setUImg(img != null ? UUIDImgName : "");
+            data.setSentAt(LocalDateTime.now());
+
+            // 알림 서비스 도입 및 메시지 저장
+            List<String> users = pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
+            chatService.saveChallMessage(data, users);
+
+            // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
+            for (String id : users) {
+                if (!id.equals(user.getId())) {
+                    alarmHandler.notifyUnreadCountsToUser(id);
+                }
+            }
+        }
 
 ```
-fourcc = cv2.VideoWriter_fourcc(*H264)
-```
-Spring Boot에서 동영상을 받은 후 분석한 영상을 넘기는 과정에서 영상이 안넘어 오는 현상을 확인
-가설 
-FastApi서버에서 URL로 영상이 Spring Boot로 안넘어 가는가? -> CRUL로 실제 데이터를 전송 200요청성공 O
-FastApi서버에서 동영상이 저장이 안되어 있는가? -> 파일 탐색기를 통해서 영상의 유무확인 O
-FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상의 실행 확인 O
-3가지를 확인 후 코드 재확인 
-동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
--> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
+> 로컬에서는 문제 없었던 이유는....말안해도 알것이다..
+
+> 로컬환경에서만 테스트하게 되면 웹소캣 같은 양방향 통신시 주의해야하며 테스트를 꼭 진행해야 한다.
+
+<sub>해결완료: 정재호</sub>
+
+---
+
 
 
 
@@ -131,26 +184,16 @@ CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용�
 1. 기존 fk설정을 삭제하고 다시 해야한다 .......1을 도전한다.. bye ...
 ```
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
-
-
-
-
-
-
-# 블랜더 사용법 
-<img width="600" height="400" alt="mp4_flip_03" src="https://github.com/user-attachments/assets/82fc7d91-7a92-4b9a-b5d9-0ffa2803cf83">
-
-- 해상도: x 640px, y 480px 
-- 프레임: 30fps  
-- 출력위치: 기본위치로 /tmp에 저장됨 필요시 저장소위치 변경
-- 파일형식 및 인코딩: F mpeg video 및 mpeg-4 
-- 파일 -> new -> viedo editing  -> 저장하지 않음(필요시 저장) -> 추가 -> movie -> desktop -> 영상선택 -> 무비 스크립트 추가  
-  - > Frame Range 필요한 영상 길이에 맞춰서 사용 1 ~ N까지 
-- 좌우 반전 하려면 TransForm 클릭 -> 미러 X축 클릭 -> 영상이 반전됨
-- 출력: 좌측 상단 랜더 -> 애니메션을 랜더 -> 지정한 저장소에 저장됨
-
-# 자세 분석 Ai 개발 해결과정
+## 🔧자세 분석 AI 개발 해결과정
 이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
 ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
 개발은 노트북과 데스크톱을 이용하였고 Spring Boot서버와 Ai서버를 나누어 사용했다
@@ -180,138 +223,16 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
 -> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
 
+---
 
+# 블랜더 사용법 
+<img width="600" height="400" alt="mp4_flip_03" src="https://github.com/user-attachments/assets/82fc7d91-7a92-4b9a-b5d9-0ffa2803cf83">
 
-
-
-# 채팅 : Ip 주소로 채팅 연결 채팅후
-        메세지 백업시 중복 메세지 
-        로컬 문제 없었음
-       가설1 - 백업 및 메세지 저장 요청이 
-              2번 되는가 
-
-       가설2 - 동일한 세션이 중복 되는가
-       
-해결- 
-```java
-// 챌린지
-        // 동일한 roomId에 있는 사용자들에게만 메시지 전송
-        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId)) {
-            for (WebSocketSession ss : roomMap.get(roomId).values()) {
-                if (ss.isOpen()) {  // 세션이 열려 있는지 확인
-                    ss.sendMessage(message);
-
-                    data.setSenderId(user.getId());
-                    data.setRoomId(Integer.parseInt(roomId));
-                    data.setMessage(msg != null ? msg : "");
-                    data.setImg(img != null ?  originImgName: "");
-                    data.setUImg(img != null ? UUIDImgName: "");
-                    data.setSentAt(LocalDateTime.now());
-
-                    // 알림 서비스 도입
-                    List<String> users =pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
-                    chatService.saveChallMessage(data,users);
-                    // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
-                    for (String id : users) {
-                        if (!id.equals(user.getId())) {
-                            alarmHandler.notifyUnreadCountsToUser(id);
-                        }
-                    }
-
-                }
-            }
-        }
-
-```
-같은 방 사용자에게 메세지를 전달하는 for문에 저장로직을 넣었음... 즉 인원수에 비례하여 자장이 n번됨.. 정말 멍청 그자체였다 .
-```java
-// 챌린지
-// 동일한 roomId에 있는 사용자들에게만 메시지 전송
-        if (StringUtils.hasText(roomId) && roomMap.containsKey(roomId))
-        {
-            for (WebSocketSession ss : roomMap.get(roomId).values())
-            {
-                if (ss.isOpen())
-                {  // 세션이 열려 있는지 확인
-                    ss.sendMessage(message);  // 메시지 전송
-                }
-            }
-            // 메시지 저장 (한 번만 실행)
-            data.setSenderId(user.getId());
-            data.setRoomId(Integer.parseInt(roomId));
-            data.setMessage(msg != null ? msg : "");
-            data.setImg(img != null ? originImgName : "");
-            data.setUImg(img != null ? UUIDImgName : "");
-            data.setSentAt(LocalDateTime.now());
-
-            // 알림 서비스 도입 및 메시지 저장
-            List<String> users = pService.getUserIdsByChallengeId(Integer.parseInt(roomId));
-            chatService.saveChallMessage(data, users);
-
-            // 각 사용자에게 알림 소켓으로 읽지 않은 메시지 개수 전송
-            for (String id : users) {
-                if (!id.equals(user.getId())) {
-                    alarmHandler.notifyUnreadCountsToUser(id);
-                }
-            }
-        }
-
-```
-로컬에서는 문제 없었던 이유는....말안해도 알것이다.. 
-느낀점: 로컬환경에서만 테스트하게 되면 웹소캣 같은 양방향 통신시 주의해야하며 테스트를 꼭 진행해야한다.
-
-# jsp에서 권한확인하기
-thymeleaf 사용할때는 html에 조건문 한줄 넣어주면 됐는데 jsp에서 같은방식으로 하니 role을 받아오질 못한다
-
-```
-    <div th:if="${#authorization.expression('!hasRole(''ROLE_ADMIN'')')}">
-    <p>관리자만 댓글을 추가할 수 있습니다</p>
-</div>
-```
-위 html은 별도 설정 안해줘도  로그인한 사용자의 Role을 가져오는데
-```
-<!--잘못 사용한 코드1, 세션에 저장된 role이 admin과 같으면 보이게하기 -->
-<c:if test="${sessionScope.role eq 'admin'}">
-        <a href="shop/addProduct">상품 추가하기</a>
-    </c:if>
-
-<!--잘못 사용한 코드2, 시큐리티에서 권한 확인, taglib필요함(근데 넣어도 안됨(?))-->
-<div sec:authorize="hasRole('ROLE_ADMIN')">
-        <a href="/shop/addProduct">상품 추가하기</a>
-    </div>
-```
-위 jsp코드는 role이 null이거나 아예 페이지 에러가나버린다.
-
-해결한 코드
-
-shopController.jsp
-```
-@GetMapping("")
-    public String list(Authentication authentication, Model model, HttpSession session) {
-        if (authentication != null) {
-            // 사용자 권한 리스트 가져오기
-            for (GrantedAuthority authority : authentication.getAuthorities()) {
-                if (authority.getAuthority().equals("ROLE_ADMIN")) {
-                    model.addAttribute("userRole", "ROLE_ADMIN");
-                    break;
-                }
-            }
-        }
-        String userId = (String) session.getAttribute("userId");
-        model.addAttribute("list",shopService.getAllProducts());
-        return "shopList";
-    }
-```
-
-shopList.jsp
-```
-
-    <c:if test="${userRole == 'ROLE_ADMIN'}">
-            <a href="shop/addProduct">상품 추가하기</a>
-    </c:if>
-```
-컨트롤러에서 role확인한다음 admin이면 모델에 저장해서 jsp에 넘겨준다.(다른 사용자는 넘겨줄 필요가 없어서 안넘김)
-
-
-
-
+- 해상도: x 640px, y 480px 
+- 프레임: 30fps  
+- 출력위치: 기본위치로 /tmp에 저장됨 필요시 저장소위치 변경
+- 파일형식 및 인코딩: F mpeg video 및 mpeg-4 
+- 파일 -> new -> viedo editing  -> 저장하지 않음(필요시 저장) -> 추가 -> movie -> desktop -> 영상선택 -> 무비 스크립트 추가  
+  - > Frame Range 필요한 영상 길이에 맞춰서 사용 1 ~ N까지 
+- 좌우 반전 하려면 TransForm 클릭 -> 미러 X축 클릭 -> 영상이 반전됨
+- 출력: 좌측 상단 랜더 -> 애니메션을 랜더 -> 지정한 저장소에 저장됨
