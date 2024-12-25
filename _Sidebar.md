@@ -4,4 +4,4 @@
 ## [API](https://github.com/duswntmd/Fitizen/wiki/API)
 ## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/SQL-QUERY)
 ## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
-## [Project tree](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting) 
+## [Project Tree](https://github.com/duswntmd/Fitizen/wiki/Project-Tree) 
