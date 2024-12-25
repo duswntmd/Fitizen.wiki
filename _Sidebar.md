@@ -24,8 +24,7 @@
 
 </details>
 
-## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/SQL-QUERY)
-
+## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
 - AI 자세분석
 - 운동 게시판
 - 시설 리뷰
@@ -35,5 +34,5 @@
 - 장바구니
 - 포인트 사용, 구매
 - QnA
-## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
+## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/SQL-QUERY)
 ## [Project Tree](https://github.com/duswntmd/Fitizen/wiki/Project-Tree) 
