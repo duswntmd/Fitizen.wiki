@@ -134,31 +134,9 @@ CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용�
 
 
 
-```sql
-병합시 가장 많이 발생하는건 시퀸스 문제가 대다수.
-이유 테스트 목적으로 임의로 데이터 삽입시 . 
-SELECT 
-    CONSTRAINT_NAME, 
-    TABLE_NAME, 
-    COLUMN_NAME
-FROM 
-    ALL_CONS_COLUMNS
-WHERE 
-    CONSTRAINT_NAME = 'SYS_C008331'; 제약 조건 오류 발생시  해당 제약 조건 검색 어떤 조건인지 확인 가능하여 오류 수정을 원활하게 가능하다.
 
 
-SELECT TRAINER_SEQ.CURRVAL AS CURRVAL, TRAINER_SEQ.NEXTVAL AS NEXTVAL FROM DUAL; 시퀸스값 뽑기
-```
 
-# 프론트 엔드에서 
-
-Spring Boot에서 URL 파라미터의 기본 처리 방식
-무시되는 경우:
-
-컨트롤러 메서드에 해당 파라미터가 없더라도 Spring은 이를 자동으로 무시합니다.
-예: /user/myPage?activeTab=myChallengeList 요청이 들어와도 컨트롤러가 아래와 같은 형태라면 activeTab은 무시됩니다.
-
-나중에 쓸거임
 
 # 블랜더 사용법 
 <img width="600" height="400" alt="mp4_flip_03" src="https://github.com/user-attachments/assets/82fc7d91-7a92-4b9a-b5d9-0ffa2803cf83">
@@ -202,44 +180,9 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 동영상을 이용하기 떄문에 OpenCv를 사용 그중 동영상 인코딩 문제로 인해서? -> 분석완료된 영상을 구글에서 동영상 인코딩 변환기로 H264 변경후 Spring boot에 전송 성공 
 -> 인코딩 문제 확인 -> H264로 변경후 서버요청 미응답 이유: H264모델을 버전에 맞게 다운로드 -> 영상 넘기기 성공
 
-# 챗봇 해결과정  적을 것 
-
-# 파이썬서버 (FASTAPI)스프링 서버 연동시 422 에러 . 
-
-## 422 Unprocessable Entity
-- 이 응답은 서버가 요청을 이해하고 요청 문법도 올바르지만 요청된 지시를 따를 수 없음을 나타냄.
-- '' 가 아닌 "" ,  타입 불일치 
-- 병합 과정 버전 불일치 
-- 어떤것도 해당 안됬다 . 
-```python
-from chat_functions import *
-
-파이썬 코드 병합 과정에서 코드가 길어져  가독성이 떨어져 함수를 외부에 두고  불어오는 방식으로 사용했었음. 
-
-하지만  저 방식은 모듈화 즉 코드 재 사용하기위함 .   접근 방식이 잘못됨 
--정재호 
-```
-``` 
-연주승 :모듈화가 아닌, 챗봇 함수들을  최종 병합 코드에 넣고  실행함 
-
-```
 
 
 
-
-```python
-언어모델은 어떤거? 
-특화 챗봇은 어떻게? 파인튜닝 , RAG 서비스 
-
-속도가 너무 느리다  어떻게 해결가능한가 파인튜닝으로 구현하면 빠른가
-``` 
-
-
-
-
-
-
-# 채팅 알림 방식 :서버 폴링 vs 웹소캣 
 
 # 채팅 : Ip 주소로 채팅 연결 채팅후
         메세지 백업시 중복 메세지 
@@ -368,3 +311,7 @@ shopList.jsp
     </c:if>
 ```
 컨트롤러에서 role확인한다음 admin이면 모델에 저장해서 jsp에 넘겨준다.(다른 사용자는 넘겨줄 필요가 없어서 안넘김)
+
+
+
+
