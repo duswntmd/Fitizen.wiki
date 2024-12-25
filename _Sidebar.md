@@ -3,6 +3,17 @@
 - 운동 자세분석 AI
 - 챗봇 AI  
 ## [Trouble Shooting](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting)
+- 자세 분석 AI 개발 해결과정 
+- 챗봇 해결과정 
+- AWS 오류 
+- 스프링 시큐리티
+- 사설 https 
+- NVL 
+- 파이썬 서버 422 에러 
+- 채팅 
+- jsp 형꺼 없애보리기 
+- 블랜더 사용법 
+
 ## [API](https://github.com/duswntmd/Fitizen/wiki/API)
 ## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/SQL-QUERY)
 ## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
