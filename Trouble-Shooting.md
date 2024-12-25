@@ -26,7 +26,7 @@
 
 > chatFunction.py 를 외부에서 불러오지 말고  함수들을 AI 서버코드내에 선언하였다. 
 
-<sub>해결완료: 정재호, 연주승</sub>
+<sub>작성자: 정재호, 연주승</sub>
 
 ---
 
@@ -53,7 +53,7 @@
 .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
 ```
 
-<sub>해결완료: 정재호, 연주승</sub>
+<sub>작성자: 정재호, 연주승</sub>
 
 ---
 
@@ -84,7 +84,7 @@
 <packaging>war</packaging> <!-- WAR로 설정 -->
 ```
 
-<sub>해결완료: 정재호</sub>
+<sub>작성자: 정재호</sub>
 
 ---
 
@@ -172,7 +172,7 @@
 
 > 로컬환경에서만 테스트하게 되면 웹소캣 같은 양방향 통신시 주의해야하며 테스트를 꼭 진행해야 한다.
 
-<sub>해결완료: 정재호</sub>
+<sub>작성자: 정재호</sub>
 
 ---
 
@@ -212,7 +212,7 @@
     </update>
 ```
 
-<sub>해결완료: 정재호</sub>
+<sub>작성자: 정재호</sub>
 
 ---
 
@@ -239,7 +239,7 @@
 ### 해결 (Solution)
 > CASCADE 로 설정함 
 
-<sub>해결완료: 정재호</sub>
+<sub>작성자: 정재호</sub>
 
 ---
 
@@ -268,7 +268,7 @@
 > CA인증서인 일부 https를 인증해주는 기관에서 사용해야 적용됨
 > AWS배포과정에서  Nginx https로 해결해야만 함 
 
-<sub>해결완료: 연주승</sub>
+<sub>작성자: 연주승</sub>
 
 
 ---
@@ -439,4 +439,6 @@
 </c:if>
 
 ```
+<sub>작성자 : 박성재</sub>
+
 ---
