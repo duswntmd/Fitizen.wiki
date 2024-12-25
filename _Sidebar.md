@@ -15,6 +15,13 @@
 - 블랜더 사용법 
 
 ## [API](https://github.com/duswntmd/Fitizen/wiki/API)
+<details>
+<summary>Trouble Shooting 안내</summary>
+
+- 1
+- 2
+
+</details>
 ## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/SQL-QUERY)
 ## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
 ## [Project Tree](https://github.com/duswntmd/Fitizen/wiki/Project-Tree) 
