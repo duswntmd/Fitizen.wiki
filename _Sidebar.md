@@ -1,7 +1,7 @@
-## Home
-## AI
+## [Home](https://github.com/duswntmd/Fitizen/wiki/Home)
+## [AI](https://github.com/duswntmd/Fitizen/wiki/AI)
 ## [Trouble Shooting](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting)
-## API
-## SQL QUERY
-## ERD
-## Project tree 
+## [API](https://github.com/duswntmd/Fitizen/wiki/API)
+## [SQL QUERY](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting)
+## [ERD](https://github.com/duswntmd/Fitizen/wiki/ERD)
+## [Project tree](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting) 
