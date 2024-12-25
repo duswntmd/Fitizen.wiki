@@ -1,5 +1,5 @@
 ## [Home](https://github.com/duswntmd/Fitizen/wiki/Home)
-## [AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95)
+## [AI 개발과정](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95)
 - [운동 자세분석 AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95#%EC%9A%B4%EB%8F%99-%EC%9E%90%EC%84%B8-%EB%B6%84%EC%84%9D-ai)
 - [챗봇 AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95#%EC%B1%97%EB%B4%87-ai)  
 ## [Trouble Shooting](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting)
