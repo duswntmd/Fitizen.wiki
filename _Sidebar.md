@@ -17,7 +17,7 @@
 ## [API](https://github.com/duswntmd/Fitizen/wiki/API)
 
 <details>
-<summary>Trouble Shooting 안내</summary>
+<summary>테스트</summary>
 
 - 1
 - 2
