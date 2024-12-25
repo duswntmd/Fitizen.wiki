@@ -3,7 +3,7 @@
 ## AI 자세분석 
 <img width="718" alt="ai" src="https://github.com/user-attachments/assets/7fb4e60c-c53b-4252-88cb-3ee7fd41d27f" />
 
-## 게시판
+## 운동 게시판
 <img width="739" alt="exccer" src="https://github.com/user-attachments/assets/b1e4f3dd-d34b-4783-90d0-23df23360cc9" />
 
 ## QnA
