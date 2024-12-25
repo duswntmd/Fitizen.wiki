@@ -237,6 +237,29 @@ RequestMatcher를 사용하여 인가에 걸리지 않게 할 경로를 지정�
 
 원인 분석 -주승 재호
 ```
+# 스프링 시큐리티 이슈
+
+## 상황 (Situation)
+- **가설 1**: 인증 및 권한 설정 문제
+- **가설 2**: JSP 관련 문제
+
+## 원인 (Reason)
+- 스프링 시큐리티 6.0부터 **forward 방식**으로 페이지 이동할 때 **인증**이 기본으로 걸리도록 변경되었습니다.
+- 기존에는 **DispatcherType.FORWARD** 방식으로 페이지가 이동할 때 인증을 우회할 수 있었으나, 최신 버전에서는 이 방식에도 인증이 요구됩니다.
+  
+  **주승**과 **재호**가 원인을 분석한 결과, 기존의 `antMatcher`의 `ignore` 방식을 권장하지 않게 되었습니다. 이제는 `RequestMatcher`를 사용하여 인증이 걸리지 않도록 해야 합니다.
+
+## 해결 (Solution)
+문제를 해결하려면 **포워딩된 요청에 대해 인증 없이 모든 사용자에게 접근을 허용**하도록 설정해야 합니다.
+
+```java
+.dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
+
+```
+
+
+
+
 
 # 채팅 알림 방식 :서버 폴링 vs 웹소캣 
 
