@@ -1,7 +1,7 @@
 ## [Home](https://github.com/duswntmd/Fitizen/wiki/Home)
 ## [AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95)
 - [운동 자세분석 AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95#%EC%9A%B4%EB%8F%99-%EC%9E%90%EC%84%B8-%EB%B6%84%EC%84%9D-ai)
-- [챗봇 AI]()  
+- [챗봇 AI](https://github.com/duswntmd/Fitizen/wiki/AI-%EA%B0%9C%EB%B0%9C-%EA%B3%BC%EC%A0%95#%EC%B1%97%EB%B4%87-ai)  
 ## [Trouble Shooting](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting)
 - [파이썬 서버와 스프링 서버 연동 시 422 에러 해결 과정](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting#-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%84%9C%EB%B2%84%EC%99%80-%EC%8A%A4%ED%94%84%EB%A7%81-%EC%84%9C%EB%B2%84-%EC%97%B0%EB%8F%99-%EC%8B%9C-422-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0-%EA%B3%BC%EC%A0%95)
 - [스프링 시큐리티 이슈](https://github.com/duswntmd/Fitizen/wiki/Trouble-Shooting#%EC%8A%A4%ED%94%84%EB%A7%81-%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0-%EC%9D%B4%EC%8A%88)
