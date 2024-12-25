@@ -78,14 +78,6 @@ FastApi서버에서 URL을 통하여 동영상이 보여지는가? -> 동영상�
 
 
 
-# aws jupyternote book ai 서버 
-
-```
-버전 문제 ………………..
-
-```
-
-
 # 사설https
 localhost에서 kakaoMap이 잘 동작하는 것을 확인 다른 컴퓨터로 들어갈 시 동작x -> 예상 https를 사용할 시 다른 컴퓨터에서 동작O
 
