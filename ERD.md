@@ -8,7 +8,7 @@
 - [상품결제](#상품결제)
 - [장바구니](#장바구니)
 - [포인트 사용, 구매](#포인트-사용-구매)
-- [Q&A](#Q-&-A)
+- [Q&A](#QnA)
 
 
 ### 전체 
@@ -48,7 +48,7 @@
 ---
 <img width="879" alt="point" src="https://github.com/user-attachments/assets/c83f50e3-083b-408d-b47c-e93d7ab7725b" />
 
-### Q&A
+### QnA
 ---
 <img width="312" alt="qna" src="https://github.com/user-attachments/assets/34258a3d-104d-40e5-96c4-efb32bc1f56c"/>
 
