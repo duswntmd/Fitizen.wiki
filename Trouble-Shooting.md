@@ -1,3 +1,28 @@
+---
+# 🔧스프링 시큐리티 이슈 
+
+### 상황 (Situation)
+- **가설 1**: 인증 및 권한 설정 문제
+- **가설 2**: JSP 관련 문제
+
+### 원인 (Reason)
+> 스프링 시큐리티 6.0부터 forward 방식으로 페이지 이동할 때 인증이 기본으로 걸리도록 변경되었습니다.
+> 기존에는 DispatcherType.FORWARD 방식으로 페이지가 이동할 때 인증을 우회할 수 있었으나, 최신 버전에서는 이 방식에도 인증이 요구됩니다.
+  
+> antMatcher의 ignore 방식을 권장하지 않게 되었습니다. 이제는 RequestMatcher를 사용하여 인증이 걸리지 않도록 해야 합니다.
+
+### 해결 (Solution)
+> 문제를 해결하려면 포워딩된 요청에 대해 인증 없이 모든 사용자에게 접근을 허용하도록 설정해야 합니다.
+```java
+.dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
+```
+
+<sub>해결완료: 정재호, 연주승</sub>
+
+---
+
+
+
 ## 🔧자세 분석 AI 개발 해결과정
 이더넷 IP를 확인후 C class를 사용하는 것을 확인했다
 ping을 통하여 내부 컴퓨터끼리 통신이 가능한 것을 확인했다
@@ -220,42 +245,6 @@ from chat_functions import *
 속도가 너무 느리다  어떻게 해결가능한가 파인튜닝으로 구현하면 빠른가
 ``` 
 
-
-
-# 스프링 시큐리티
-  가설1 -인증 권한 설정 문제 
-  가설2 -jsp 문제 
-  
-해결 - 
-```java
- .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
- 포워딩된 요청에 대해 인증 없이 모든 사용자에게 접근을 허용
-
-
-스프링 시큐리티 6.0부터 forward 방식 페이지 이동에도 default로 인증이 걸리도록 변경되었다고 한다.)
-RequestMatcher를 사용하여 인가에 걸리지 않게 할 경로를 지정해주자(기억상 antMacher의 ignore를 사용하였었는데 권장하지 않는다고 한다.)
-
-원인 분석 -주승 재호
-```
-# 스프링 시큐리티 이슈
-
-## 상황 (Situation)
-- **가설 1**: 인증 및 권한 설정 문제
-- **가설 2**: JSP 관련 문제
-
-## 원인 (Reason)
-- 스프링 시큐리티 6.0부터 **forward 방식**으로 페이지 이동할 때 **인증**이 기본으로 걸리도록 변경되었습니다.
-- 기존에는 **DispatcherType.FORWARD** 방식으로 페이지가 이동할 때 인증을 우회할 수 있었으나, 최신 버전에서는 이 방식에도 인증이 요구됩니다.
-  
-  **주승**과 **재호**가 원인을 분석한 결과, 기존의 `antMatcher`의 `ignore` 방식을 권장하지 않게 되었습니다. 이제는 `RequestMatcher`를 사용하여 인증이 걸리지 않도록 해야 합니다.
-
-## 해결 (Solution)
-문제를 해결하려면 **포워딩된 요청에 대해 인증 없이 모든 사용자에게 접근을 허용**하도록 설정해야 합니다.
-
-```java
-.dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
-
-```
 
 
 
