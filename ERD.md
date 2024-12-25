@@ -1,18 +1,29 @@
 ## 전체 
 ![KakaoTalk_20241204_201559992](https://github.com/user-attachments/assets/d4683db8-28fb-4b1b-8764-79acad9f357d)
-## 게시판 
-![image](https://github.com/user-attachments/assets/fc6c749c-b01f-4df1-b042-1f33210a1057)
+## AI 자세분석 
+<img width="718" alt="ai" src="https://github.com/user-attachments/assets/7fb4e60c-c53b-4252-88cb-3ee7fd41d27f" />
+
+## 게시판
+<img width="739" alt="exccer" src="https://github.com/user-attachments/assets/b1e4f3dd-d34b-4783-90d0-23df23360cc9" />
+
 ## QnA
-![image](https://github.com/user-attachments/assets/747af7ad-a2ea-464b-8c61-66b753989744)
+<img width="312" alt="qna" src="https://github.com/user-attachments/assets/34258a3d-104d-40e5-96c4-efb32bc1f56c"/>
+
 ## 시설 리뷰 
-![image](https://github.com/user-attachments/assets/7f20ced5-0e54-4f35-bb04-b61ff56c6bd4)
+<img width="742" alt="review" src="https://github.com/user-attachments/assets/cb735eca-b690-4d84-8803-4cc0abed58b7" />
+
 ## 챌린지 
-![image](https://github.com/user-attachments/assets/413fb199-501d-4217-926a-753cea0e7eff)
+<img width="1237" alt="chall" src="https://github.com/user-attachments/assets/0557f282-9c55-4bb7-80a4-1137b5047b22" />
+
 ## 트레이너 
-![image](https://github.com/user-attachments/assets/8a33127b-698d-4ab8-95f5-811806ed8a75)
+<img width="955" alt="trainer" src="https://github.com/user-attachments/assets/43216e38-f6aa-4dca-bbce-88e17a764e3c" />
+
 ## 상품결제 
-![image](https://github.com/user-attachments/assets/53eabe03-acca-43d2-8dca-f32d53c6559a)
+<img width="517" alt="order" src="https://github.com/user-attachments/assets/96e14d1c-d8f9-481b-92c9-98bba5353003" />
+
 ## 장바구니 
-![image](https://github.com/user-attachments/assets/f561458a-0f8d-491b-bf01-27f6c77394ae)
+<img width="688" alt="cart" src="https://github.com/user-attachments/assets/61dc71a8-85e4-45cd-8774-59d95a07cfc8" />
+
 ## 포인트 사용, 구매
-![image](https://github.com/user-attachments/assets/c9b40879-634b-4e70-a801-d6c0f89e8420)
+<img width="879" alt="point" src="https://github.com/user-attachments/assets/c83f50e3-083b-408d-b47c-e93d7ab7725b" />
+
