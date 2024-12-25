@@ -2,13 +2,13 @@
 - [전체](#전체)
 - [AI 자세분석](#ai-자세분석)
 - [운동 게시판](#운동-게시판)
-- [QnA](#qna)
 - [시설 리뷰](#시설-리뷰)
 - [챌린지](#챌린지)
 - [트레이너](#트레이너)
 - [상품결제](#상품결제)
 - [장바구니](#장바구니)
 - [포인트 사용, 구매](#포인트-사용-구매)
+- [QnA](#qna)
 
 
 ### 전체 
@@ -23,9 +23,6 @@
 ---
 <img width="739" alt="exccer" src="https://github.com/user-attachments/assets/b1e4f3dd-d34b-4783-90d0-23df23360cc9" />
 
-### QnA
----
-<img width="312" alt="qna" src="https://github.com/user-attachments/assets/34258a3d-104d-40e5-96c4-efb32bc1f56c"/>
 
 ### 시설 리뷰 
 ---
@@ -50,4 +47,8 @@
 ### 포인트 사용, 구매
 ---
 <img width="879" alt="point" src="https://github.com/user-attachments/assets/c83f50e3-083b-408d-b47c-e93d7ab7725b" />
+
+### QnA
+---
+<img width="312" alt="qna" src="https://github.com/user-attachments/assets/34258a3d-104d-40e5-96c4-efb32bc1f56c"/>
 
