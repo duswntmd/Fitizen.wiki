@@ -144,7 +144,7 @@
  ┣ 📜FitizenApplication.java
  ┗ 📜Test.java
 ```
-# frontend
+# Frontend
 ```java
 📦templates
  ┗ 📂th
