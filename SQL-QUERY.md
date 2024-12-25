@@ -486,7 +486,7 @@ create table VIDEO_ANALYSIS
 )
 ```
 
-### 시퀸스 
+### 시퀀스
 
 ```sql
 
