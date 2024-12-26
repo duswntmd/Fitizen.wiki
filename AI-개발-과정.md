@@ -20,13 +20,15 @@
 ---
 # 챗봇 AI 
 
-## 올라마 vs GPT API 
-> 파인튜닝 vs  RAG 서비스 
+![Screenshot 2024-12-26 122805](https://github.com/user-attachments/assets/b89668b6-3295-4cce-b7e2-5c0886977a68)
+<br>
+![2](https://github.com/user-attachments/assets/c3a4f4f5-b801-4e55-ad73-7c9bfa1a9b08)
+<br>
+![3](https://github.com/user-attachments/assets/ad85f2cf-e056-47d0-9374-5b8a641dee5d)
+<br>
+![4](https://github.com/user-attachments/assets/85866292-7198-4c07-bd55-f2d8d85eba06)
+<br>
+![5](https://github.com/user-attachments/assets/1295f793-f8a4-4a3e-a282-cf46a1090e34)
 
->레그 서비스란 
-
-> Redis 사용했다 어쩌고 저쩌고 
-
-> 벡터화 
 
 ---
