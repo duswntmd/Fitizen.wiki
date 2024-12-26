@@ -27,9 +27,15 @@
 ![2](https://github.com/user-attachments/assets/c3a4f4f5-b801-4e55-ad73-7c9bfa1a9b08)
 <br>
 ![3](https://github.com/user-attachments/assets/ad85f2cf-e056-47d0-9374-5b8a641dee5d)
+
+> #### [파인튜닝과정 링크](https://github.com/JaehoHoya/llama3_tuning)
+
 <br>
+
 ![4](https://github.com/user-attachments/assets/85866292-7198-4c07-bd55-f2d8d85eba06)
+
 <br>
+
 ![5](https://github.com/user-attachments/assets/1295f793-f8a4-4a3e-a282-cf46a1090e34)
 > #### 1. 사용자가 질문을 하면 해당 질문을 벡터화 
 
@@ -45,5 +51,5 @@
 
 > #### 그래서 생각한 방법은 국민은행 챗봇등을 참고하여 질문에 대한 도메인 링크나  저희 웹사이트에만 존재하는 트레이너 상세 정보를 볼 수 있도록 이동하기 버튼으로 구현하였다   
 
-- [fitizen.pdf](https://github.com/duswntmd/Fitizen/blob/main/python/fitizen.pdf)
+> #### [fitizen.pdf](https://github.com/duswntmd/Fitizen/blob/main/python/fitizen.pdf)
 ---
