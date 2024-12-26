@@ -6,7 +6,9 @@
 ---
 
 # 운동 자세 분석 AI 
-<sub> -연주승</sub>
+
+<sub> 연주승</sub>
+
 > 아래 링크를 통해 Fitizen Python Code을 다운로드할 수 있습니다:
 
 - [FitizenPosturalAnalysis.ipynb 다운로드](https://github.com/duswntmd/Fitizen/tree/main/python/FitizenPosturalAnalysis.ipynb)
@@ -19,7 +21,7 @@
 
 ---
 # 챗봇 AI 
-<sub> -정재호</sub>
+<sub> 정재호</sub>
 ![Screenshot 2024-12-26 122805](https://github.com/user-attachments/assets/b89668b6-3295-4cce-b7e2-5c0886977a68)
 <br>
 ![2](https://github.com/user-attachments/assets/c3a4f4f5-b801-4e55-ad73-7c9bfa1a9b08)
