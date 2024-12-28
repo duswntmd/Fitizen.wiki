@@ -9,7 +9,14 @@
 
 <sub> 연주승</sub>
 
-> 아래 링크를 통해 Fitizen Python Code을 다운로드할 수 있습니다:
+<img src="https://github.com/user-attachments/assets/9de32ee5-24cd-4b30-81e7-69f349c87511" alt="스크린샷 1" width="1400" height="500"/>
+<br>
+<img src="https://github.com/user-attachments/assets/4836d721-fbcc-4028-b138-4535d853acda" alt="스크린샷 2" width="1400" height="500" />
+<br>
+<img src="https://github.com/user-attachments/assets/038ee699-a0d1-4be2-818f-23c5586d833d" alt="스크린샷 3" width="1400" height="500" />
+<br>
+<img src="https://github.com/user-attachments/assets/ec86c437-3a9a-4d86-9756-35cc94d29323" alt="스크린샷 4" width="1400" height="500" />
+
 
 > #### [FitizenPosturalAnalysis.ipynb 다운로드](https://github.com/duswntmd/Fitizen/tree/main/python/FitizenPosturalAnalysis.ipynb)
 ---
