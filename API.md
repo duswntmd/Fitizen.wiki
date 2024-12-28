@@ -7,6 +7,8 @@
 
 ### BOARD
 
+---
+
 ### **Base Path:** `/board`
 
 | Index | 기능             | HTTP Method | 요청 URL             | Request                                   | Description                              |
@@ -35,6 +37,14 @@
 | 3     | 챌린지 상세 조회  | GET       | /{id}   |    |   |
 | 4     | 챌린지 참여하기   | GET         | /{id}   |    |   |
 |||||||
+
+
+<br>
+<br>
+<br>
+<br>
+
+
 
 ### Q&A
 
