@@ -2,7 +2,7 @@
 
 ## 목차
 1. [BOARD](#BOARD)
-
+2. [CHALLENGE](#CHALLENGE)
 
 
 ### BOARD
