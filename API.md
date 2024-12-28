@@ -3,6 +3,25 @@
 ## 목차
 1. [BOARD](#BOARD)
 2. [CHALLENGE](#CHALLENGE)
+3. [Payment](#Payment)
+
+### Payment
+
+| Index | 기능 | Http Method | 요청 URL | Request  | Description|
+|:-----:|:----|:-----------:|---------|---------|------------|
+|0| 결제|Request|`/verify/{imp_uid}`| `imp_uid` | 가맹점 ID를 받고 결제 및 검증요청|
+|1|포인트 결제 기록 저장|POST|`/savePayment`|`Payment`|포인트 결제 기록 저장|
+|2|삼정 구매 결제 기록 저장|POST|`/orderPayment`|`orderProductDTO`|주문번호에 따른 상품들|
+|3|결제 취소|POST|`/cancel`|`{"impUid":"아임포트아이디","merchantUid":"상점아이디","cancelAmount":"취소 가격","reason":"사유","usePoint":사용된포인트}`||
+
+
+
+
+
+
+
+
+
 
 
 ### BOARD
@@ -43,6 +62,22 @@
 <br>
 <br>
 <br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
