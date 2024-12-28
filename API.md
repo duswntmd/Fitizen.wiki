@@ -9,7 +9,7 @@
 4. [Admin](#Admin)
 5. [Trainer](#Trainer)
 6. [CHALLENGE](#CHALLENGE)
-7. [Q&A](#Q&A)
+7. [QnA](#QnA)
 8. [운동추천](#운동추천)
 9. [상점](#상점)
 10. [장바구니](#장바구니)
@@ -133,7 +133,7 @@
 
 ---
 
-### Q&A
+### QnA
 
 ### **Base Path:** `/qna`
 
