@@ -1,5 +1,10 @@
 # API 명세서
 
+## 목차
+1. [BOARD](#BOARD)
+
+
+
 ### BOARD
 
 ### **Base Path:** `/board`
