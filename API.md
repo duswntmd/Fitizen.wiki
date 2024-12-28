@@ -37,6 +37,81 @@
 <br>
 <br>
 
+
+---
+### BOARD COMMENTS
+
+### **Base Path:** `/comments`
+
+| Index | 기능         | HTTP Method | 요청 URL           | Request                                     | Description                            |
+|:-----:|--------------|-------------|--------------------|---------------------------------------------|----------------------------------------|
+| 0     | 댓글 조회     | GET         | `/comments/list`   | `?bno={게시글 번호}`                      | - 특정 게시글의 댓글 목록을 조회합니다. |
+| 1     | 댓글 추가     | POST        | `/comments/add`    | `{ "bno": 123, "content": "댓글 내용" }`   | - 댓글 작성자가 세션 사용자와 동일해야 합니다. |
+| 2     | 댓글 수정     | POST        | `/comments/edit`   | `{ "cno": 123, "content": "수정된 내용" }` | - 댓글 작성자가 세션 사용자와 동일해야 수정 가능. |
+| 3     | 댓글 삭제     | POST        | `/comments/delete` | `?cno={댓글 번호}`                        | - 댓글 작성자가 세션 사용자와 동일해야 삭제 가능. |
+
+---
+<br>
+<br>
+<br>
+
+
+---
+### KAKAO MAP
+
+### **Base Path:** `/kakao`
+
+| Index | 기능                 | HTTP Method | 요청 URL                  | Request Parameters / Body                                      | Description                                                                 |
+|:-----:|----------------------|-------------|---------------------------|----------------------------------------------------------------|-----------------------------------------------------------------------------|
+| 0     | 지도 페이지 표시      | GET         | `/kakao/listmap`          | -                                                              | 지도 페이지로 이동                                                         |
+| 1     | 운동 키워드로 지도 조회 | GET         | `/kakao/map`              | `?exercise={운동 종류}`                                       | 운동 키워드 기반 지도 페이지 이동 (헬스, 요가, 농구 등)                     |
+| 2     | 장소 리뷰 상세 조회    | POST        | `/kakao/reviewDetail`     | `placeId`, `place_name`, `road_address_name`, `address_name`, `phone` | 장소 정보와 리뷰 세부 정보를 표시                                            |
+| 3     | 장소 리뷰 상세 조회    | GET         | `/kakao/reviewDetail/{placeId}` | Path: `placeId`                                               | 장소 ID로 리뷰 세부 정보를 표시                                             |
+| 4     | 리뷰 추가             | POST        | `/kakao/addReview`        | `placeId`, `content`, `rating`                                | 장소에 리뷰 추가 (로그인된 사용자만 가능)                                   |
+| 5     | 리뷰 수정 폼 조회      | GET         | `/kakao/editReview/{reviewId}` | Path: `reviewId`                                              | 특정 리뷰 수정 페이지 표시 (권한 확인 포함)                                  |
+| 6     | 리뷰 수정             | POST        | `/kakao/editReview`       | `placeId`, `reviewId`, `content`, `rating`                    | 특정 리뷰 수정 (권한 확인 포함)                                             |
+| 7     | 리뷰 삭제             | POST        | `/kakao/deleteReview`     | `reviewId`                                                    | 특정 리뷰 삭제 (권한 확인 포함)                                             |
+
+---
+<br>
+<br>
+<br>
+
+---
+### LOGIN
+
+### **Base Path:** `/login`
+| Index | 기능           | HTTP Method | 요청 URL      | Request Parameters / Body  | Description                                           |
+|:-----:|----------------|-------------|---------------|----------------------------|-------------------------------------------------------|
+| 0     | 로그인 페이지   | GET         | `/login`      | -                          | 로그인 폼 페이지로 이동. 이전 페이지 정보를 세션에 저장 |
+| 1     | 로그아웃       | GET         | `/logout`     | -                          | 세션 종료 후 홈 페이지(`/`)로 리다이렉트                |
+
+---
+<br>
+<br>
+<br>
+
+
+---
+### REGISTER
+
+### **Base Path:** `/register`
+
+| Index | 기능                 | HTTP Method | 요청 URL            | Request Parameters / Body                                           | Description                                             |
+|:-----:|----------------------|-------------|---------------------|---------------------------------------------------------------------|---------------------------------------------------------|
+| 0     | 회원가입 폼 표시      | GET         | `/register/add`     | -                                                                   | 회원가입 폼 페이지로 이동                               |
+| 1     | 회원가입 처리         | POST        | `/register/add`     | `User` 객체 (JSON Body)                                             | 유효성 검사 및 중복 확인 후 회원가입 처리               |
+| 2     | 사용자 정보 수정 폼    | GET         | `/register/updateuser` | 세션 사용자 정보                                                    | 사용자 정보 수정 폼 페이지로 이동                       |
+| 3     | 사용자 정보 수정       | POST        | `/register/updateuser` | `pwd`, `name`, `email`, `birth`                                     | 사용자 정보 수정 (세션 사용자 정보 기준)                |
+| 4     | 회원탈퇴 폼 표시       | GET         | `/register/deleteuser` | -                                                                   | 회원탈퇴 폼 페이지로 이동                               |
+| 5     | 회원탈퇴 처리          | POST        | `/register/deleteuser` | `id`, `name`, `pwd`                                                 | 사용자 정보를 확인 후 회원 탈퇴 처리                    |
+
+---
+<br>
+<br>
+<br>
+
+
 ---
 ### Payment
 
