@@ -133,9 +133,16 @@
 
 ### **Base Path:** `/ws`
 
-| Index | 기능 | Http Method | 요청 URL | Request  | Description|
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
 |:-----:|:----|:-----------:|---------|---------|------------|
-|0|||``|||
+| 1 | 내 상담 목록 조회 | GET | `/ws/myConsultation` | - | 사용자의 상담 목록을 조회하고, 트레이너 여부에 따라 다르게 데이터 반환 |
+| 2 | 내 챌린지 목록 조회 | GET | `/ws/myChallenges` | - | 사용자의 챌린지 목록을 조회 |
+| 3 | 챌린지 참여자 목록 조회 | GET | `/ws/challUsers/{roomId}` | `roomId` | 특정 챌린지에 참여한 유저 목록을 조회 |
+| 4 | 메세지 읽음 처리 | POST | `/ws/readMessage` | `messageId` | 특정 메세지를 읽음 처리 |
+| 5 | 상담 메세지 읽음 처리 | POST | `/ws/readMessageConsult` | `messageId` | 상담 메세지를 읽음 처리 |
+| 6 | 안읽은 메세지 수 조회 | GET | `/ws/unreadMessageCount` | - | 사용자의 안 읽은 메세지 수를 조회 |
+| 7 | 채팅 페이지 이동 (챌린지) | GET | `/ws/in` | `roomId` | 사용자가 참여하는 챌린지의 채팅 페이지로 이동 |
+| 8 | 채팅 페이지 이동 (상담) | GET | `/ws/tin` | `consultId` | 트레이너가 참여하는 상담의 채팅 페이지로 이동 |
 ---
 <br>
 <br>
@@ -147,9 +154,12 @@
 
 ### **Base Path:** `/admin`
 
-| Index | 기능 | Http Method | 요청 URL | Request  | Description|
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
 |:-----:|:----|:-----------:|---------|---------|------------|
-|0|||``|||
+| 1 | 트레이너 목록 조회 | GET | `/admin/getTrainers` | - | 승인되지 않은 트레이너와 승인된 트레이너 목록을 조회 |
+| 2 | 트레이너 승인 | GET | `/admin/approveTrainer/{trainerNo}` | `trainerNo` | 특정 트레이너를 승인 처리 |
+| 3 | 사용자 목록 조회 | GET | `/admin/getUsers` | - | 관리자용 사용자 목록 조회 |
+
 ---
 <br>
 <br>
@@ -160,16 +170,27 @@
 
 ### **Base Path:** `/trainer`
 
-| Index | 기능 | Http Method | 요청 URL | Request  | Description|
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
 |:-----:|:----|:-----------:|---------|---------|------------|
-|0|||``|||
+| 1 | 트레이너 목록 조회 | GET | `/trainer` | - | 승인된 트레이너 목록을 조회 |
+| 2 | 트레이너 검색 | GET | `/trainer/search` | `info` | 주어진 조건에 맞는 트레이너 목록을 검색 |
+| 3 | 트레이너 상세 정보 조회 | GET | `/trainer/detail/{trainerNo}` | `trainerNo` | 특정 트레이너의 상세 정보를 조회 |
+| 4 | 트레이너 정보 페이지 이동 | GET | `/trainer/InfoPage` | - | 트레이너의 개인 정보를 조회하는 페이지로 이동 |
+| 5 | 트레이너 정보 업데이트 | POST | `/trainer/updateInfo` | `Trainer info`, `profilePhoto`, `workPlacePhoto` | 트레이너 정보를 업데이트 |
+
 
 
 ### **Base Path:** `/consultation`
 
-| Index | 기능 | Http Method | 요청 URL | Request  | Description|
+
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
 |:-----:|:----|:-----------:|---------|---------|------------|
-|0|||``|||
+| 1 | 트레이너 상담신청 | GET | `/consultation/{trainerNo}` | `trainerNo` | 일반 유저가 트레이너에게 상담을 신청 |
+| 2 | 상담 목록 조회 (내 상담 목록) | GET | `/consultation/myConsultation` | - | 트레이너와 일반 유저 각각의 상담 목록 조회 |
+| 3 | 상담 취소 | GET | `/consultation/cancel/{trainerNo}` | `trainerNo` | 유저가 트레이너에게 신청한 상담을 취소 |
+| 4 | 상담 승인 (트레이너) | GET | `/consultation/approve/{userId}` | `userId` | 트레이너가 유저의 상담을 승인 |
+| 5 | 상담 거절 (트레이너) | GET | `/consultation/reject/{userId}` | `userId` | 트레이너가 유저의 상담을 거절 |
+| 6 | 상담 재신청 | GET | `/consultation/reapply/{trainerNo}` | `trainerNo` | 유저가 상담을 재신청 |
 
 ---
 <br>
