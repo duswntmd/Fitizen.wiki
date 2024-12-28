@@ -4,15 +4,18 @@
 ***
 
 1. [BOARD](#BOARD)
-2. [Payment](#Payment)
-3. [Chat](#Chat)
-4. [Admin](#Admin)
-5. [Trainer](#Trainer)
-6. [CHALLENGE](#CHALLENGE)
-7. [QnA](#QnA)
-8. [운동추천](#운동추천)
-9. [상점](#상점)
-10. [장바구니](#장바구니)
+2. [KAKAO MAP](#KAKAO-MAP)
+3. [LOGIN](#LOGIN)
+4. [REGISTER](#REGISTER)
+5. [Payment](#Payment)
+6. [Chat](#Chat)
+7. [Admin](#Admin)
+8. [Trainer](#Trainer)
+9. [CHALLENGE](#CHALLENGE)
+10. [QnA](#QnA)
+11. [운동추천](#운동추천)
+12. [상점](#상점)
+13. [장바구니](#장바구니)
 
 ---
 ### BOARD
@@ -202,18 +205,43 @@
 
 ### **Base Path:** `/challenge`
 
-| Index | 기능 | Http Method | 요청 URL | reques  | Description|
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
 |:-----:|:----|:-----------:|---------|---------|------------|
-| 0     | 챌린지 목록    | GET         |   ""      | `{   title: "챌린지",date: "2024-01-01"}` | - 유저가 속한 챌린지 목록 <br> - 카테고리별 챌린지 목록 <br> - 상위 top3 챌린지            |
-| 1     | 챌린지 검색        | GET        |     /search   |                   |     |
-| 2     | 챌린지 작성    | POST      | /{id}   | `{ title: "업데이트된 챌린지" }`  | |
-| 3     | 챌린지 상세 조회  | GET       | /{id}   |    |   |
-| 4     | 챌린지 참여하기   | GET         | /{id}   |    |   |
-|||||||
+| 1 | 챌린지 목록 보기 | GET | `/challenge` | `categoryId` (카테고리 ID, 기본값 0) | 챌린지 목록을 카테고리별로 조회 |
+| 2 | 챌린지 검색 | GET | `/challenge/search` | `info` (검색 조건) | 챌린지 검색 결과를 표시 |
+| 3 | 챌린지 작성 폼 | GET | `/challenge/add` | - | 챌린지 작성 폼으로 이동 |
+| 4 | 챌린지 등록 | POST | `/challenge/save` | `challenge` (챌린지 정보), `file` (첨부 파일) | 챌린지를 등록 |
+| 5 | 챌린지 상세보기 | GET | `/challenge/detail/{id}` | `id` (챌린지 ID) | 챌린지 상세 정보를 표시 |
+| 6 | 챌린지 참여 | GET | `/challenge/participate/{challengeId}` | `challengeId` (챌린지 ID) | 챌린지에 참여 |
+| 7 | 포인트로 챌린지 참여 | POST | `/challenge/participate` | `spentPoint`, `challengeId` | 포인트를 사용하여 챌린지 참여 |
+| 8 | 내가 참여한 챌린지 보기 | GET | `/challenge/myChall` | - | 내가 참여한 챌린지를 표시 |
+| 9 | 챌린지 수정 | GET | `/challenge/edit` | - | 챌린지 수정 폼으로 이동 |
+| 10 | 챌린지 삭제 | GET | `/challenge/delete/{challengeId}` | `challengeId` (챌린지 ID) | 내가 만든 챌린지를 삭제 |
+| 11 | 챌린지 참여 취소 | GET | `/challenge/cancel/{challengeId}` | `challengeId` (챌린지 ID) | 내가 참여한 챌린지에서 취소 |
 
 ### **Base Path:** `/chellComment`
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 1 | 댓글 작성 | POST | `/chellComment/addChallComment` | `challComment` (댓글 내용) | 로그인된 유저가 댓글을 작성 |
+| 2 | 댓글 삭제 | GET | `/chellComment/deleteChallComment/{commentId}` | `commentId` (댓글 ID) | 유저가 본인의 댓글을 삭제 |
+| 3 | 댓글 수정 | POST | `/chellComment/editChallComment` | `challComment` (수정된 댓글 내용) | 유저가 본인의 댓글을 수정 |
+
 ### **Base Path:** `/proofComment`
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 1 | 사진 인증 게시판 댓글 작성 | POST | `/proofComment/addComment` | `proofComment` (댓글 내용) | 사진 인증 게시판에 댓글 작성 |
+| 2 | 사진 인증 게시판 댓글 삭제 | GET | `/proofComment/deleteComment/{proofCommentId}` | `proofCommentId` (댓글 ID) | 사진 인증 게시판에서 댓글 삭제 |
+| 3 | 사진 인증 게시판 댓글 수정 | POST | `/proofComment/editComment/{commentId}` | `proofComment` (수정된 댓글 내용) | 사진 인증 게시판에서 댓글 수정 |
+
 ### **Base Path:** `/proofShot`
+| Index | 기능 | Http Method | 요청 URL | Request | Description |
+|:-----:|:----|:-----------:|---------|---------|------------|
+| 1 | 인증 사진 게시판 보기 | GET | `/proofShot/{id}` | `id` (챌린지 ID) | 인증 사진 게시판을 확인 (로그인 여부에 따라 게시판의 읽기/쓰기 여부 설정) |
+| 2 | 인증 사진 작성 폼 | GET | `/proofShot/addProofShotForm/{id}` | `id` (챌린지 ID) | 인증 사진을 올리기 위한 폼 화면 표시 |
+| 3 | 인증 사진 게시물 추가 | POST | `/proofShot/add` | `board` (인증 사진 게시물 내용), `file` (인증 사진 파일) | 인증 사진 게시물을 추가 |
+| 4 | 채팅방에서 인증 게시물 올리기 | POST | `/proofShot/addChatProof` | `board` (인증 사진 게시물 내용), `base64Img` (base64로 인코딩된 이미지) | 채팅방에서 인증 사진 게시물을 올리기 |
+| 5 | 인증 사진 인증 | POST | `/proofShot/verify` | `verify` (인증 정보) | 인증 사진을 검증하여 인증 처리 |
+| 6 | 인증 사진 게시물 삭제 | GET | `/proofShot/deletePost/{proofNum}` | `proofNum` (인증 사진 게시물 번호) | 인증 사진 게시물을 삭제 |
 
 ---
 <br>
